@@ -1,6 +1,7 @@
 # planta — atalhos do dia a dia. Rode `make` para ver a lista.
 .DEFAULT_GOAL := help
 PORT ?= 5173
+BIN := node_modules/.bin
 
 .PHONY: help install dev build preview check test typecheck nuvem nuvem-parar nuvem-status localstack drawio clean
 
@@ -11,22 +12,21 @@ install: ## Instala as dependências (npm)
 	npm install
 
 dev: node_modules ## Abre o app em http://localhost:5173 (mude com PORT=...)
-	npx vite --port $(PORT)
+	@PORT=$(PORT) scripts/dev.sh
 
 build: node_modules ## Gera a versão final em dist/
 	npm run build
 
 preview: build ## Serve a versão final gerada
-	npx vite preview
+	$(BIN)/vite preview
 
-check: node_modules ## Typecheck + todos os testes
-	npm run check
+check: typecheck test ## Typecheck + todos os testes
 
 test: node_modules ## Só os testes
-	npx vitest run
+	$(BIN)/vitest run
 
 typecheck: node_modules ## Só o typecheck
-	npx vue-tsc --noEmit
+	$(BIN)/vue-tsc --noEmit
 
 nuvem: ## Liga draw.io (8081), moto/AWS (5000) e Azurite/Azure (10000-10002) no Docker
 	docker compose up -d drawio moto azurite

@@ -183,7 +183,7 @@ function paintEdges() {
     const bad = target && target.errorRps > 0.5
     e.animated = rps > 0
     e.label = rps > 0 ? `${rps >= 1000 ? (rps / 1000).toFixed(1) + 'k' : Math.round(rps)}/s` : ''
-    e.style = { stroke: bad ? '#ef4444' : rps > 0 ? '#34d399' : '#3a4a43', strokeWidth: 1.5 + Math.min(5, Math.log10(1 + rps)) }
+    e.style = { stroke: bad ? '#ef4444' : rps > 0 ? '#5b9bff' : '#2a2a31', strokeWidth: 1.5 + Math.min(5, Math.log10(1 + rps)) }
   }
 }
 
@@ -336,9 +336,9 @@ const clock = computed(() => time.value.toFixed(1) + ' s')
           @nodes-change="(ch) => ch.some((c) => c.type === 'remove' && c.id === selectedId) && (selectedId = undefined)"
         >
           <template #node-sd="np"><SdNode :id="np.id" :selected="np.selected" :data="np.data" /></template>
-          <Background pattern-color="#2b333c" :gap="24" :size="1.6" />
+          <Background pattern-color="#1c1c21" :gap="22" :size="1.4" />
           <Controls :show-interactive="false" />
-          <MiniMap :width="150" :height="100" pannable zoomable :node-color="(n) => COLORS[(n.data as NodeData).kind]" mask-color="#101218cc" />
+          <MiniMap :width="150" :height="100" pannable zoomable :node-color="(n) => COLORS[(n.data as NodeData).kind]" mask-color="#08080acc" />
         </VueFlow>
         </div>
       </div>
@@ -347,7 +347,7 @@ const clock = computed(() => time.value.toFixed(1) + ' s')
         <MiniChart
           :title="t('sd.requests')"
           :series="[
-            { label: t('sd.ok'), color: '#34d399', values: history.ok },
+            { label: t('sd.ok'), color: '#4ade80', values: history.ok },
             { label: t('sd.errors'), color: '#ef4444', values: history.err },
           ]"
           unit="/s"
@@ -432,35 +432,35 @@ const clock = computed(() => time.value.toFixed(1) + ' s')
 .prose :deep(li) { margin-bottom: 0.5rem; }
 .center { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
 .toolbar { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
-.speed { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-.speed button { font: inherit; font-weight: 700; background: var(--panel); color: var(--muted); border: 0; padding: 0.45rem 0.7rem; cursor: pointer; }
-.speed button.on { background: var(--accent); color: #062016; }
-.spiking { border-color: #f5a524; background: #3a2a0a; }
-.clock { font-variant-numeric: tabular-nums; font-weight: 700; margin-left: auto; }
-.canvas { display: flex; flex: 1; min-height: 300px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #101218; }
+.speed { display: flex; border: 1px solid var(--line-2); border-radius: 7px; overflow: hidden; }
+.speed button { font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--panel); color: var(--muted); border: 0; padding: 0.45rem 0.7rem; cursor: pointer; }
+.speed button.on { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.spiking { border-color: #f5a524; background: #1f1607; }
+.clock { font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 600; margin-left: auto; }
+.canvas { display: flex; flex: 1; min-height: 300px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--bg); }
 .import-error { margin: 0; color: #f87171; font-size: 0.88rem; }
 .file { cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; }
 .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.insp-title { color: #f5b942; margin-top: 0; }
+.insp-title { color: var(--muted); margin-top: 0; }
 .flow { position: relative; flex: 1; min-width: 0; }
-.palette { flex: 0 0 196px; overflow-y: auto; background: #151821; border-right: 1px solid #323b4f; padding: 0.6rem 0.75rem; }
-.palette.closed { flex-basis: auto; align-self: flex-start; border: 1px solid #323b4f; border-radius: 0 0 12px 0; }
+.palette { flex: 0 0 196px; overflow-y: auto; background: var(--panel); border-right: 1px solid var(--line); padding: 0.6rem 0.75rem; }
+.palette.closed { flex-basis: auto; align-self: flex-start; border: 1px solid var(--line); border-radius: 0 0 12px 0; }
 .pal-head { all: unset; box-sizing: border-box; display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 1rem; cursor: pointer; color: var(--text); }
 .palette .hint { margin: 0.3rem 0 0.4rem; }
 .group h4 { margin: 0.5rem 0 0.3rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
 .chips { display: grid; grid-template-columns: 1fr; gap: 0.3rem; }
-.chip { display: flex; align-items: center; gap: 0.4rem; font: inherit; font-size: 0.76rem; line-height: 1.2; font-weight: 600; text-align: left; color: var(--text); background: #1b202c; border: 1px solid #323b4f; border-left: 3px solid var(--kind); border-radius: 8px; padding: 0.4rem 0.5rem; cursor: grab; }
+.chip { display: flex; align-items: center; gap: 0.4rem; font: inherit; font-size: 0.76rem; line-height: 1.2; font-weight: 600; text-align: left; color: var(--text); background: var(--bg-2); border: 1px solid var(--line-2); border-left: 2px solid var(--kind); border-radius: 6px; padding: 0.4rem 0.5rem; cursor: grab; }
 .chip svg { color: var(--kind); flex-shrink: 0; }
 .chip:hover, .chip:focus-visible { border-color: var(--kind); outline: none; }
-.canvas :deep(.vue-flow__edge-textbg) { fill: #101218; }
-.canvas :deep(.vue-flow__minimap) { background: #151821; border: 1px solid #323b4f; border-radius: 8px; }
-.canvas :deep(.vue-flow__edge-text) { fill: #cbd5d0; font-size: 11px; font-weight: 600; }
-.canvas :deep(.vue-flow__handle) { width: 10px; height: 10px; background: #93a69d; border: 2px solid #12161b; }
-.canvas :deep(.vue-flow__controls-button) { background: #1a2027; border-color: #2b333c; fill: #cbd5d0; }
+.canvas :deep(.vue-flow__edge-textbg) { fill: var(--bg); }
+.canvas :deep(.vue-flow__minimap) { background: var(--panel); border: 1px solid var(--line-2); border-radius: 6px; }
+.canvas :deep(.vue-flow__edge-text) { fill: #a1a1aa; font-family: var(--mono); font-size: 11px; font-weight: 600; }
+.canvas :deep(.vue-flow__handle) { width: 9px; height: 9px; background: #71717a; border: 2px solid var(--bg); }
+.canvas :deep(.vue-flow__controls-button) { background: var(--panel); border-color: var(--line-2); fill: #a1a1aa; }
 .canvas :deep(.vue-flow__edge.selected .vue-flow__edge-path) { stroke: #fff !important; }
 .charts { display: grid; grid-template-columns: 1fr 1fr 0.8fr; gap: 0.75rem; }
 .cost { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.6rem 0.8rem; display: flex; flex-direction: column; gap: 0.2rem; max-height: 150px; overflow-y: auto; }
-.cost .total { font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+.cost .total { font-family: var(--mono); font-size: 1.3rem; font-variant-numeric: tabular-nums; }
 .cost ul { list-style: none; padding: 0; margin: 0; }
 .cost li { display: flex; justify-content: space-between; gap: 0.5rem; font-variant-numeric: tabular-nums; }
 .cost li span { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -472,7 +472,7 @@ const clock = computed(() => time.value.toFixed(1) + ' s')
 .insp-head { display: flex; gap: 0.5rem; align-items: center; }
 .insp-head .icon { color: var(--accent); }
 .bulb { color: #f5a524; vertical-align: -0.2em; }
-.name { flex: 1; font-weight: 700; }
+.name { flex: 1; min-width: 0; font-weight: 700; }
 .what { margin-top: 0.75rem; font-size: 0.92rem; }
 .analogy { font-size: 0.88rem; color: var(--muted); }
 h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-top: 1.2rem; }

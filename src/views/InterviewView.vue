@@ -98,14 +98,14 @@ ol li a.on { color: var(--accent); font-weight: 700; }
 article { min-width: 0; max-width: 860px; }
 .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
 .head h1 { font-size: 2rem; margin-top: 0.5rem; }
-.head .btn { font-variant-numeric: tabular-nums; }
+.head .btn { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .enunciado p { margin: 0.4rem 0 0; white-space: pre-line; }
 .step { margin-top: 2rem; }
 .step h2 { display: flex; align-items: center; gap: 0.6rem; font-size: 1.25rem; }
-.n { display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--accent); color: #062016; font-size: 0.95rem; }
+.n { display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); font-family: var(--mono); font-size: 0.85rem; }
 .row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-top: 0.5rem; }
 .row a:hover { text-decoration: none; }
-.hints { margin: 0.6rem 0 0; padding: 0.6rem 0.6rem 0.6rem 1.8rem; background: #2a230e; border: 1px solid #6b5a1e; border-radius: 10px; }
+.hints { margin: 0.6rem 0 0; padding: 0.6rem 0.6rem 0.6rem 1.8rem; background: #1a160a; border: 1px solid #4a3d12; border-radius: 10px; }
 .ref { margin-top: 0.6rem; padding: 0.8rem 1rem; background: var(--bg-2); border: 1px solid var(--accent); border-radius: 10px; font-size: 0.97rem; }
 @media (max-width: 900px) { .iv { grid-template-columns: 1fr; } aside { position: static; } }
 </style>

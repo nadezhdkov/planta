@@ -69,19 +69,19 @@ const steps = [
 .lv-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; }
 .lv-head h2 { font-size: 1.6rem; margin: 0; }
 .lv-head p { margin: 0.2rem 0 0.8rem; max-width: 70ch; }
-.meter { display: flex; flex-direction: column; align-items: flex-end; gap: 0.3rem; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 120px; }
-.meter i { display: block; width: 120px; height: 8px; border-radius: 4px; background: var(--bg-2); border: 1px solid var(--line); overflow: hidden; }
-.meter b { display: block; height: 100%; background: var(--accent); }
+.meter { display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem; font-family: var(--mono); font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 120px; }
+.meter i { display: block; width: 120px; height: 4px; border-radius: 2px; background: var(--bg-2); border: 1px solid var(--line); overflow: hidden; }
+.meter b { display: block; height: 100%; background: var(--ok); }
 .lessons { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 0.6rem; }
 .lesson { display: flex; align-items: center; gap: 0.8rem; padding: 0.8rem 1rem; color: var(--text); text-decoration: none; }
-.lesson:hover { border-color: var(--accent); text-decoration: none; }
+.lesson:hover { border-color: var(--line-2); background: var(--panel-2); text-decoration: none; }
 .lesson .check { color: var(--muted); }
-.lesson.done .check { color: var(--accent); }
-.num { font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lesson.done .check { color: var(--ok); }
+.num { font-family: var(--mono); font-size: 0.85rem; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
 .txt { display: flex; flex-direction: column; line-height: 1.35; }
 .txt small { font-size: 0.83rem; }
 .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.75rem; }
 .card { display: flex; flex-direction: column; gap: 0.3rem; color: var(--text); text-decoration: none; }
 .card svg { color: var(--accent); }
-.card:hover { border-color: var(--accent); text-decoration: none; }
+.card:hover { border-color: var(--line-2); background: var(--panel-2); text-decoration: none; }
 </style>

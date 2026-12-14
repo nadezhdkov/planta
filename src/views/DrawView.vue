@@ -140,6 +140,6 @@ li input { flex: 1; min-width: 0; padding: 0.35rem 0.5rem; }
 .src { display: flex; flex-direction: column; gap: 0.3rem; }
 .src label { display: flex; gap: 0.4rem; align-items: center; cursor: pointer; }
 .area { min-width: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
-iframe { width: 100%; height: 100%; border: 0; background: #1e1e1e; }
+iframe { width: 100%; height: 100%; border: 0; background: var(--bg); }
 .empty { display: grid; place-items: center; height: 100%; text-align: center; border: 0; }
 </style>

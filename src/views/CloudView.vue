@@ -83,5 +83,5 @@ th { background: var(--bg-2); position: sticky; top: 0; }
 .idea { display: flex; align-items: center; gap: 0.45rem; font-weight: 700; }
 td small { display: block; font-size: 0.75rem; }
 .detail td { background: var(--bg-2); }
-.warn { margin-top: 2rem; border-color: #6b5a1e; }
+.warn { margin-top: 2rem; border-color: #4a3d12; }
 </style>

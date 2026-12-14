@@ -60,11 +60,11 @@ const showUtil = computed(() => ['server', 'database', 'worker', 'queue', 'funct
 
 <style scoped>
 .sd {
-  min-width: 150px; padding: 0.55rem 0.75rem; border-radius: 12px;
-  background: #151821; border: 2px solid var(--line); border-left: 5px solid var(--kind); color: var(--text); font-size: 12px;
+  min-width: 150px; padding: 0.55rem 0.75rem; border-radius: 8px; font-family: var(--mono);
+  background: var(--panel); border: 1px solid var(--line-2); border-left: 5px solid var(--kind); color: var(--text); font-size: 12px;
   box-shadow: 0 6px 18px -8px #000;
 }
-.sd.selected { outline: 2px solid #fff; outline-offset: 2px; }
+.sd.selected { outline: 1px solid var(--accent); outline-offset: 3px; }
 .sd.ok { border-color: #22c55e; }
 .sd.warn { border-color: #f5a524; }
 .sd.bad { border-color: #ef4444; box-shadow: 0 0 18px -2px #ef444488; }
@@ -73,7 +73,7 @@ const showUtil = computed(() => ['server', 'database', 'worker', 'queue', 'funct
 .top .icon { color: var(--kind); }
 .ic { display: flex; align-items: center; gap: 0.25rem; }
 .line { margin-top: 0.2rem; font-variant-numeric: tabular-nums; }
-.bar { height: 5px; background: #0b1210; border-radius: 3px; margin-top: 0.35rem; overflow: hidden; }
+.bar { height: 4px; background: var(--bg); border-radius: 3px; margin-top: 0.35rem; overflow: hidden; }
 .bar i { display: block; height: 100%; background: linear-gradient(90deg, #22c55e, #f5a524 70%, #ef4444); transition: width 0.15s; }
 .bad-text { color: #f87171; font-weight: 700; }
 .warn-text { color: #f5a524; }

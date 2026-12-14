@@ -55,7 +55,7 @@ aside h2 { margin-top: 0; }
 ol { padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.35rem; }
 ol a { color: var(--muted); }
 ol a.on { color: var(--accent); font-weight: 700; }
-ol a.done::after { content: ' ✓'; color: var(--accent); }
+ol a.done::after { content: ' ✓'; color: var(--ok); }
 article { min-width: 0; max-width: 820px; }
 h1 { font-size: 2rem; }
 .lead { font-size: 1.08rem; }

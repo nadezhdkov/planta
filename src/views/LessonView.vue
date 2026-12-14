@@ -76,7 +76,7 @@ header h1 { font-size: 2.2rem; margin-top: 0.6rem; letter-spacing: -0.02em; }
 .lead { font-size: 1.1rem; }
 .jump { display: flex; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
 section { margin-top: 2.5rem; }
-section h2 { font-size: 1.3rem; color: #a7f3d0; }
+section h2 { font-size: 1.25rem; color: #fff; }
 .actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
 .actions a:hover { text-decoration: none; }
 .foot { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }

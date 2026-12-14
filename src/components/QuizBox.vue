@@ -46,11 +46,11 @@ function pick(i: number, o: number) {
 .quiz { display: flex; flex-direction: column; gap: 0.75rem; }
 .pergunta { font-weight: 600; }
 .opts { display: grid; gap: 0.4rem; }
-.opt { display: flex; align-items: center; gap: 0.5rem; text-align: left; font: inherit; color: var(--text); background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 0.55rem 0.8rem; cursor: pointer; }
-.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt { display: flex; align-items: center; gap: 0.5rem; text-align: left; font: inherit; color: var(--text); background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 7px; padding: 0.55rem 0.8rem; cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--accent); background: var(--panel-2); }
 .opt:disabled { cursor: default; }
-.opt.right { border-color: #22c55e; background: #0f2a1c; }
-.opt.wrong { border-color: #ef4444; background: #2a1212; }
+.opt.right { border-color: #22c55e; background: #0b1f14; }
+.opt.wrong { border-color: #ef4444; background: #1f0c0c; }
 .why { margin: 0.6rem 0 0; font-size: 0.94rem; }
 .why.ok b { color: #4ade80; }
 .why.no b { color: #fbbf24; }

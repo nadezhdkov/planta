@@ -1,0 +1,81 @@
+title: Fotos no feed de seguidores
+nivel: pleno
+resumo: Publicar uma foto e mostrar uma versão leve no feed de quem segue o autor.
+videos: blob-e-cdn
+pratica: cdn-imagens
+enunciado: |
+  Projete um serviço de fotos como o Instagram. Caio segue Lia. Quando ela publica
+  uma foto, Caio deve vê-la entre as novidades do feed, mesmo numa conexão lenta.
+passos:
+  - id: requisitos
+    titulo: Requisitos
+    pergunta: Quem pode ver as fotos? Em que ordem elas aparecem? O que precisa ser rápido?
+    dicas:
+      - Caio precisa baixar o arquivo original para ver uma foto pequena no feed?
+      - Combine se haverá perfis privados, vídeos ou sugestões de contas.
+    referencia: |
+      **Funcionais**. Cada pessoa pode seguir contas públicas e publicar fotos. O feed reúne as fotos das
+      contas seguidas, da mais recente para a mais antiga. Caio vê uma miniatura e pode tocar para ampliar.
+
+      **Não funcionais**. A meta é incluir a foto no feed em até 10 segundos após o envio e devolver a lista
+      da primeira página em até 300 ms. O tempo para baixar as imagens depende também da rede de Caio.
+  - id: estimativa
+    titulo: Estimativa
+    pergunta: Com 200 mil fotos novas por dia, quanto espaço precisamos em 30 dias? Quantos dados os leitores baixam por dia?
+    dicas:
+      - Cada original tem 3 MB e cada miniatura tem 100 kB. Use unidades decimais.
+      - Considere 1 milhão de leitores por dia, cada um baixando 40 miniaturas diferentes.
+    referencia: |
+      - Uma miniatura ocupa 100 ÷ 1.000 = 0,1 MB. Cada publicação ocupa 3 + 0,1 = **3,1 MB**.
+      - Por dia são 200.000 × 3,1 MB = 620.000 MB = **620 GB**.
+      - Em 30 dias são 620 × 30 = 18.600 GB = **18,6 TB**, sem cópias extras.
+      - Os leitores baixam 1.000.000 × 40 = 40.000.000 de miniaturas por dia.
+        Isso dá 40.000.000 × 0,1 MB = 4.000.000 MB = **4 TB por dia**, sem contar ampliações.
+  - id: api
+    titulo: API
+    pergunta: Como Lia envia a foto sem passar o arquivo pelo servidor do feed? Como Caio pede a próxima página?
+    dicas:
+      - Uma URL assinada dá permissão temporária para gravar um arquivo específico.
+    referencia: |
+      - `POST /usuarios/8/seguir` → `204`. Caio passa a seguir Lia, dona da conta 8.
+      - `POST /fotos` → `201` com o ID 51 e uma URL assinada. Lia faz `PUT` nessa URL com os bytes da foto → `200`.
+      - `POST /fotos/51/publicar` → `202`. A API confere a autoria e a presença do arquivo antes de aceitar o pedido de processamento.
+      - `GET /feed?limite=20` → `200` com autor, URLs das imagens e um marcador da última foto. Para continuar, Caio envia esse marcador em `GET /feed?limite=20&antes=...`.
+  - id: dados
+    titulo: Dados
+    pergunta: Onde ficam os arquivos? Que dados permitem montar o feed de Caio sem repetir fotos entre páginas?
+    dicas:
+      - Duas fotos podem ter o mesmo horário de publicação.
+    referencia: |
+      O **armazenamento de objetos** guarda os arquivos. O banco guarda as relações
+      `segue(seguidor_id, autor_id)` e os dados de cada foto em
+      `fotos(id, autor_id, chave_original, chave_miniatura, estado, publicada_em)`.
+      As chaves indicam onde encontrar os arquivos.
+
+      Busque os autores seguidos por Caio e filtre as fotos publicadas. Ordene por `(publicada_em, id)`
+      em ordem decrescente. A próxima página começa abaixo desse par, usando o ID para desempatar.
+  - id: desenho
+    titulo: Desenho
+    pergunta: Desenhe o que acontece entre o envio de Lia e a primeira vez que Caio vê a miniatura. O que muda para o próximo leitor?
+    dicas:
+      - Quem reduz a imagem? Quem pode guardar uma cópia perto dos leitores?
+    referencia: |
+      **Publicação**. Lia → armazenamento de objetos. Ao receber o pedido de publicação, a API põe o ID
+      numa fila. Um processo lê o original, valida a imagem, gera a miniatura e salva o arquivo.
+      Só então marca a foto como publicada no banco.
+
+      **Leitura**. Caio → API do feed → banco. O app recebe a lista e pede as miniaturas à CDN,
+      uma rede de servidores que guarda cópias perto dos leitores. Se faltar a miniatura, a CDN busca
+      no armazenamento. O próximo leitor atendido pelo mesmo servidor pode receber a cópia local.
+  - id: tradeoffs
+    titulo: Trade-offs e falhas
+    pergunta: Vale montar o feed na leitura ou a cada publicação? E se o processo que reduz a foto falhar?
+    dicas:
+      - Compare o custo de publicar para 50 seguidores e para 5 milhões.
+    referencia: |
+      **Na leitura**, publicar é barato, mas abrir o feed exige juntar fotos de várias contas.
+      **Na publicação**, dá para gravar o ID da foto na lista de cada seguidor. A leitura fica simples,
+      mas uma conta famosa gera milhões de escritas. Uma saída é juntar as fotos dessas contas só na leitura.
+
+      **Falha na miniatura**. Mantenha a foto fora do feed e tente de novo pela fila. Use a mesma chave
+      de arquivo a cada tentativa. Se o original estiver corrompido, avise Lia para enviar outra foto.

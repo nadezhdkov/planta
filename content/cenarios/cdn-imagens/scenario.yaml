@@ -1,0 +1,7 @@
+nodes:
+  - { id: users, kind: client, x: 0, y: 120, params: { rps: 3000 } }
+  - { id: cdn, kind: cdn, label: CDN, x: 240, y: 120, params: { hitRate: 0, latency: 15 } }
+  - { id: bucket, kind: objectStore, label: Bucket de fotos, x: 480, y: 120, params: { capacity: 2000, latency: 60 } }
+edges:
+  - [users, cdn]
+  - [cdn, bucket]

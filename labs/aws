@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# The official AWS CLI, run in Docker and pointed at the local AWS imitation (moto by default).
+# Use it like the real one:  ./labs/aws s3 ls
+# Nothing here touches a real AWS account: the keys are fake on purpose.
+# AWS_ENDPOINT=http://localhost:4566 ./labs/aws ...   uses LocalStack instead of moto.
+set -euo pipefail
+ENDPOINT="${AWS_ENDPOINT:-http://localhost:5000}"
+exec docker run --rm -i --network host \
+  -e AWS_ACCESS_KEY_ID=test -e AWS_SECRET_ACCESS_KEY=test -e AWS_DEFAULT_REGION=us-east-1 -e AWS_PAGER= \
+  -v "$PWD:/aws" amazon/aws-cli --endpoint-url "$ENDPOINT" "$@"

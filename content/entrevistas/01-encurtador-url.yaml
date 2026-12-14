@@ -1,0 +1,67 @@
+title: Encurtador de URL
+nivel: junior
+resumo: Transformar um link enorme num link curto que redireciona. O clássico de entrevista.
+videos: encurtador-url
+pratica: sandbox
+enunciado: |
+  Projete um serviço como o bit.ly: o usuário cola uma URL longa e recebe uma curta
+  (ex.: planta.ly/aB3x9). Quem abrir a curta é levado para a longa.
+passos:
+  - id: requisitos
+    titulo: Requisitos
+    pergunta: Quais perguntas você faria ao entrevistador? Liste os requisitos funcionais e os não funcionais.
+    dicas:
+      - Funcional = o que o sistema faz. Não funcional = quão rápido, quanto tráfego, quanto pode ficar fora do ar.
+      - O link expira? O usuário pode escolher o código? Precisa contar cliques?
+    referencia: |
+      **Funcionais**: criar link curto a partir de uma URL; abrir o link curto redireciona; (opcional) link expira; (opcional) contar cliques.
+      **Não funcionais**: 100 milhões de links novos por mês; leitura ~100× maior que escrita; redirecionar em < 100 ms;
+      alta disponibilidade (link quebrado é muito visível); o código não pode ser fácil de adivinhar em sequência.
+  - id: estimativa
+    titulo: Estimativa
+    pergunta: Quantas escritas e leituras por segundo? Quanto espaço por ano?
+    dicas:
+      - Um mês tem ~2,6 milhões de segundos.
+      - Quanto ocupa um link? URL + código + datas ≈ 500 bytes.
+    referencia: |
+      Escritas: 100 mi ÷ 2,6 mi s ≈ **40/s** (pico talvez 4× = 160/s).
+      Leituras: 100× ≈ **4.000/s**.
+      Espaço: 100 mi × 500 B = 50 GB/mês ≈ **600 GB/ano**. Cabe num único banco por um bom tempo.
+  - id: api
+    titulo: API
+    pergunta: Escreva os endpoints principais (método, caminho, entrada, saída, status).
+    dicas:
+      - São dois casos de uso, então dois endpoints bastam.
+      - Que código HTTP faz o navegador ir para outro endereço?
+    referencia: |
+      `POST /links { "url": "..." }` → `201 { "codigo": "aB3x9", "curta": "https://planta.ly/aB3x9" }`
+      `GET /{codigo}` → `301` (ou `302`) com o cabeçalho `Location: <url longa>`; `404` se não existir.
+  - id: dados
+    titulo: Dados
+    pergunta: Qual tabela você cria? Qual é a chave? SQL ou NoSQL?
+    dicas:
+      - Qual é a consulta que roda 4.000 vezes por segundo?
+    referencia: |
+      `links(codigo PK, url, criado_em, expira_em, usuario_id)`.
+      Toda leitura é por `codigo`, então ele é a chave primária. Os dois servem: um PostgreSQL aguenta bem esse volume;
+      um chave-valor (DynamoDB) também combina perfeitamente, porque não há JOIN.
+  - id: desenho
+    titulo: Desenho
+    pergunta: Desenhe o sistema (no draw.io ou no simulador) e descreva o caminho de uma leitura e de uma escrita.
+    dicas:
+      - Comece por cliente → servidor → banco. Que peça ajuda com 4.000 leituras/s de dados que quase não mudam?
+    referencia: |
+      Usuário → load balancer → API (2+ cópias, sem estado) → cache Redis → banco.
+      **Leitura**: API olha o cache (hit na grande maioria); se errar, busca no banco e guarda com TTL longo.
+      **Escrita**: API gera o código e grava no banco com "só grava se não existir".
+  - id: tradeoffs
+    titulo: Trade-offs e falhas
+    pergunta: Como gerar o código? 301 ou 302? O que acontece se o banco cair?
+    dicas:
+      - Código aleatório pode colidir. Contador não colide, mas é sequencial e fica num lugar só.
+    referencia: |
+      **Código**: aleatório de 7 caracteres base62 (3,5 trilhões de combinações) + escrita condicional para tratar a colisão rara;
+      ou contador + base62 (sem colisão, mas previsível e centralizado; dá para reservar faixas de IDs por servidor).
+      **301 x 302**: 301 o navegador guarda e não volta (mais rápido, perde a contagem de cliques); 302 sempre passa por você.
+      **Falhas**: com o cache cheio, os redirecionamentos populares continuam funcionando mesmo com o banco fora; para não depender
+      disso, réplicas de leitura do banco (o tráfego é quase todo leitura).

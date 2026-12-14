@@ -1,0 +1,7 @@
+nodes:
+  - { id: users, kind: client, x: 0, y: 120, params: { rps: 800, burst: true } }
+  - { id: api, kind: function, label: API, x: 260, y: 120, params: { concurrency: 200, latency: 30 } }
+  - { id: table, kind: nosql, label: Tabela de pedidos, x: 520, y: 120, params: { capacity: 1000, latency: 6 } }
+edges:
+  - [users, api]
+  - [api, table]

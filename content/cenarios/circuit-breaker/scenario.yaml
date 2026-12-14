@@ -1,0 +1,9 @@
+nodes:
+  - { id: users, kind: client, x: 0, y: 120, params: { rps: 300 } }
+  - { id: api, kind: server, label: API, x: 240, y: 120, params: { capacity: 1500, latency: 10 } }
+  - { id: breaker, kind: circuitBreaker, x: 480, y: 120, params: { threshold: 0.5, resetS: 6 } }
+  - { id: pay, kind: external, label: Payments, x: 720, y: 120, params: { capacity: 600, latency: 120 } }
+edges:
+  - [users, api]
+  - [api, breaker]
+  - [breaker, pay]

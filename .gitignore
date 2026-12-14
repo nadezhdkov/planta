@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+public/excalidraw-assets
+*.zip
+resposta.json
+tools/videos/codex.log
+tools/*.log
+tools/pulls.log

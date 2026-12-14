@@ -1,0 +1,11 @@
+nodes:
+  - { id: users, kind: client, x: 0, y: 120, params: { rps: 300, burst: true } }
+  - { id: api, kind: server, label: API, x: 220, y: 120, params: { capacity: 3000 } }
+  - { id: queue, kind: queue, x: 440, y: 120 }
+  - { id: worker, kind: worker, x: 660, y: 120, params: { capacity: 450 } }
+  - { id: db, kind: database, x: 880, y: 120, params: { capacity: 500 } }
+edges:
+  - [users, api]
+  - [api, queue]
+  - [queue, worker]
+  - [worker, db]

@@ -1,0 +1,462 @@
+{
+  "cliente-servidor": [
+    {
+      "url": "https://www.youtube.com/watch?v=KzhQEKX7Oy0",
+      "title": "O que acontece quando você acessa um site? | Redes para devs",
+      "channel": "Rodolfo Peixoto",
+      "lang": "pt",
+      "why": "Acompanha o caminho do endereço digitado no navegador até o servidor."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Zds9DOidbWg",
+      "title": "Você Sabe o que Acontece Quando Abre um site? 5 Min",
+      "channel": "Simplificando Redes",
+      "lang": "pt",
+      "why": "Resume em cinco minutos como o DNS e o HTTP ajudam a abrir uma página."
+    }
+  ],
+  "http-e-apis": [
+    {
+      "url": "https://www.youtube.com/watch?v=AiZ-DZXe830",
+      "title": "O QUE É UMA API REST? PRA QUE ELA SERVE?",
+      "channel": "Pedro Impulcetto",
+      "lang": "pt",
+      "why": "Usa um exemplo prático para explicar para que serve uma API REST."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=8MzzaiVlwDM",
+      "title": "Aula 02 – Comunicação no Back-end: Métodos HTTP, Status Codes e JSON",
+      "channel": "Prof. Nator",
+      "lang": "pt",
+      "why": "Ensina a escolher o método HTTP, interpretar o código de resposta e ler dados em JSON."
+    }
+  ],
+  "banco-de-dados": [
+    {
+      "url": "https://www.youtube.com/watch?v=tRK4-wkTt9I",
+      "title": "O Que É Banco De Dados Relacional?",
+      "channel": "Celso Kitamura | Mentor de Programadores",
+      "lang": "pt",
+      "why": "Apresenta a ideia de organizar dados em tabelas relacionadas."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=6M-jFECiHog",
+      "title": "Curso SQL para Iniciantes",
+      "channel": "Hashtag Programação",
+      "lang": "pt",
+      "why": "Guia os primeiros passos para consultar dados com SQL."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=j1n6NX11-G4",
+      "title": "Como usar ÍNDICES no Banco de Dados (SQL Server)",
+      "channel": "Nerd dos Dados",
+      "lang": "pt",
+      "why": "Mostra no SQL Server como um índice pode acelerar uma busca."
+    }
+  ],
+  "dns-e-rede": [
+    {
+      "url": "https://www.youtube.com/watch?v=KUztXlv24DA",
+      "title": "O que é DNS e como funciona? Por que uns sites abrem e outros não",
+      "channel": "TI Ninja",
+      "lang": "pt",
+      "why": "Explica como o DNS encontra o endereço IP de um site e por que essa busca pode falhar."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=_w2FOPMayi8",
+      "title": "PDU (Protocol Data Unit) - Aula 12",
+      "channel": "Hardware Redes Brasil",
+      "lang": "pt",
+      "why": "Compara TCP e UDP e explica o que são pacotes e portas."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=2t_LoI5aBks",
+      "title": "O que é ping? Quanto é o ping de uma internet de fibra?",
+      "channel": "dmeloTV",
+      "lang": "pt",
+      "why": "Usa o ping de uma conexão de fibra para dar uma noção concreta de latência."
+    }
+  ],
+  "cache": [
+    {
+      "url": "https://www.youtube.com/watch?v=TobIBkqW75w",
+      "title": "Cache: O que é e como funciona?",
+      "channel": "Victor Almeida de Freitas",
+      "lang": "pt",
+      "why": "Explica o que acontece quando um dado está ou não no cache e quanto tempo ele fica lá."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=6GOtmyssSlM",
+      "title": "Cache-Aside Pattern com Redis",
+      "channel": "Ray Carneiro",
+      "lang": "pt",
+      "why": "Mostra como consultar o Redis antes de buscar um dado no banco."
+    }
+  ],
+  "filas-e-workers": [
+    {
+      "url": "https://www.youtube.com/watch?v=tQ2keHRP3vs",
+      "title": "RABBITMQ: Quando usar e quando não? | RACOELHO",
+      "channel": "Rafael Coelho",
+      "lang": "pt",
+      "why": "Usa o exemplo de um pedido criado para mostrar como consumidores processam tarefas em filas."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=SzcvuHjRJKE",
+      "title": "Tutorial comunicação com mensageria na prática com Spring AMQP e RabbitMQ",
+      "channel": "AlgaWorks",
+      "lang": "pt",
+      "why": "Ensina a criar uma fila e acompanhar mensagens no RabbitMQ passo a passo."
+    }
+  ],
+  "tempo-real": [
+    {
+      "url": "https://www.youtube.com/watch?v=LBTY5BaWLH0",
+      "title": "O que é WebSocket? Entenda na prática em 20 minutos (Guia para programadores)",
+      "channel": "Attekita Dev",
+      "lang": "pt",
+      "why": "Compara polling e long polling com uma conexão WebSocket em um exemplo prático."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=XH034YGs5Pc",
+      "title": "Server Sent Events: comunicação em tempo real entre cliente e servidor",
+      "channel": "Emilio Heinzmann",
+      "lang": "pt",
+      "why": "Ajuda a decidir quando basta o servidor enviar atualizações ao navegador por HTTP."
+    }
+  ],
+  "como-entrevista": [
+    {
+      "url": "https://www.youtube.com/watch?v=-NF06EaAr0I",
+      "title": "ENTREVISTA SYSTEM DESIGN: O ROADMAP PARA VOCÊ SER CONTRATADO!",
+      "channel": "Lucas Gertel",
+      "lang": "pt",
+      "why": "Propõe um roteiro para organizar a conversa diante de uma pergunta aberta."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=upt7qVSSHHg",
+      "title": "Entrevista de System Design Ao Vivo",
+      "channel": "Augusto Galego",
+      "lang": "pt",
+      "why": "Permite acompanhar o ritmo de uma entrevista de arquitetura ao vivo."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=JHavVCLQT4k",
+      "title": "System Design: Encurtador de URL - Desafio Real de Entrevista RESOLVIDO",
+      "channel": "Leonardo Zamariola",
+      "lang": "pt",
+      "why": "Mostra como separar o que o sistema precisa fazer dos requisitos de desempenho e escala."
+    }
+  ],
+  "escala": [
+    {
+      "url": "https://www.youtube.com/watch?v=urb2MNgeqYI",
+      "title": "Escalabilidade explicada: Scale Up vs Scale Out em sistemas distribuídos",
+      "channel": "Bits Conceituais",
+      "lang": "pt",
+      "why": "Compara aumentar os recursos de uma máquina com adicionar mais máquinas."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=CYZf2v-x--Q",
+      "title": "Escalabilidade Horizontal e Vertical + AWS Lambda",
+      "channel": "Thyago Paresque",
+      "lang": "pt",
+      "why": "Usa o AWS Lambda para ilustrar como a capacidade acompanha a demanda."
+    }
+  ],
+  "load-balancer": [
+    {
+      "url": "https://www.youtube.com/watch?v=QqA2Fdl23mk",
+      "title": "VOCÊ NÃO SABE O QUE É UM LOAD BALANCER | RACOELHO",
+      "channel": "Rafael Coelho",
+      "lang": "pt",
+      "why": "Mostra visualmente como distribuir requisições entre vários servidores."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=7HW6MJk2zR8",
+      "title": "Arquiteturas de Sistemas Distribuídos: Balanceamento de Cargas",
+      "channel": "Enki System",
+      "lang": "pt",
+      "why": "Explica como o balanceador verifica quais servidores estão prontos para receber tráfego."
+    }
+  ],
+  "api-gateway": [
+    {
+      "url": "https://www.youtube.com/watch?v=2YNelyDZBDM",
+      "title": "O que é API Gateway?",
+      "channel": "Full Cycle",
+      "lang": "pt",
+      "why": "Apresenta o papel de uma porta de entrada comum para vários serviços."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=yH8V7zAvfyE",
+      "title": "Rate Limiting #1: Sua API recebeu requisições demais. E agora?",
+      "channel": "bernas_dev",
+      "lang": "pt",
+      "why": "Parte de uma API sobrecarregada para explicar por que limitar requisições."
+    }
+  ],
+  "sql-vs-nosql": [
+    {
+      "url": "https://www.youtube.com/watch?v=Cwur9izDcrI",
+      "title": "SQL vs NoSQL - quando usar cada um",
+      "channel": "iLucianoDev",
+      "lang": "pt",
+      "why": "Ajuda a escolher entre SQL e NoSQL a partir das necessidades da aplicação."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=3m2OIHdDCrg",
+      "title": "Diferenças entre modelar um banco de dados SQL vs NOSQL(Mongodb)",
+      "channel": "Tiago Rosa da costa",
+      "lang": "pt",
+      "why": "Mostra como a organização dos dados muda ao passar de tabelas para documentos no MongoDB."
+    }
+  ],
+  "blob-e-cdn": [
+    {
+      "url": "https://www.youtube.com/watch?v=Zs-GUxOyMYA",
+      "title": "Amazon S3 - Guia para Iniciantes",
+      "channel": "Thyago Paresque",
+      "lang": "pt",
+      "why": "Apresenta o armazenamento de objetos usando o Amazon S3 como exemplo."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Mmhue8NNifs",
+      "title": "O que é CDN?  Cloudflare, Akamai, AWS CloudFront... (explicado sem enrolação)",
+      "channel": "Rota DevOps",
+      "lang": "pt",
+      "why": "Explica como uma CDN aproxima o conteúdo dos usuários com exemplos de serviços conhecidos."
+    }
+  ],
+  "estimativas": [
+    {
+      "url": "https://www.youtube.com/watch?v=_54Xg1kQeWk",
+      "title": "System Design e Plano de capacidade: Faça contas em segundos",
+      "channel": "Full Cycle",
+      "lang": "pt",
+      "why": "Ensina a fazer contas rápidas para estimar a capacidade de uma aplicação em uma entrevista."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Nfc5DwSn194",
+      "title": "COMO ESCALAR DE ZERO PARA MILHOES DE USUÁRIOS - SYSTEM DESIGN INTERVIEW #1",
+      "channel": "Cassio Machado",
+      "lang": "pt",
+      "why": "Relaciona estimativas de capacidade ao crescimento de um produto até milhões de usuários."
+    }
+  ],
+  "falhas": [
+    {
+      "url": "https://www.youtube.com/watch?v=WH6dQafQ85c",
+      "title": "Alta Disponibilidade de Aplicações | Como garantir que sua aplicação fique sempre disponível?",
+      "channel": "Pisani da ArcH",
+      "lang": "pt",
+      "why": "Mostra como evitar que a queda de um único servidor derrube a aplicação."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=1-Mr0MJcy00",
+      "title": "Resiliência em Micro-serviços - QCON São Paulo 2017",
+      "channel": "Gustavo Pantuza",
+      "lang": "pt",
+      "why": "Usa experiências reais com microsserviços para explicar como lidar com falhas parciais."
+    }
+  ],
+  "serverless": [
+    {
+      "url": "https://www.youtube.com/watch?v=AvEvPh3sHsc",
+      "title": "O que é Serverless?",
+      "channel": "Fellyph Cintra",
+      "lang": "pt",
+      "why": "Explica quais tarefas de infraestrutura ficam a cargo do provedor em uma aplicação serverless."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=n31cF3iFCUs",
+      "title": "AWS Lambda explicado: O que é e como funciona",
+      "channel": "AWS Developers LATAM",
+      "lang": "pt",
+      "why": "Mostra como funciona uma função na nuvem usando o AWS Lambda."
+    }
+  ],
+  "replicacao": [
+    {
+      "url": "https://www.youtube.com/watch?v=J6aJHBvsrYo",
+      "title": "Replicação de dados parece um assunto complicado, mas a ideia por trás é bem simples 👇",
+      "channel": "Felipe Rocha • Full Stack Club",
+      "lang": "pt",
+      "why": "Distingue o banco que recebe escritas das réplicas que ajudam a atender leituras."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=e6r7Uqe6Tn4",
+      "title": "O que é replicação de Banco de Dados?",
+      "channel": "Augusto Galego",
+      "lang": "pt",
+      "why": "Apresenta a ideia de manter cópias dos dados em diferentes servidores."
+    }
+  ],
+  "sharding": [
+    {
+      "url": "https://www.youtube.com/watch?v=Um7XlWJsPxw",
+      "title": "O que é DB Sharding?",
+      "channel": "Augusto Galego",
+      "lang": "pt",
+      "why": "Introduz a ideia de distribuir partes de um banco entre servidores."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=SXGSpQ1AEo0",
+      "title": "Sharding - Banco de Dados",
+      "channel": "Assuntos sobre tecnologia para concursos públicos",
+      "lang": "pt",
+      "why": "Explica por que dividir uma base grande em partes menores pode melhorar o desempenho."
+    }
+  ],
+  "cap": [
+    {
+      "url": "https://www.youtube.com/watch?v=61-TQi9vyX0",
+      "title": "Consistência ou Disponibilidade? Qual você escolheria em caso de falha? | Teorema CAP",
+      "channel": "bernas_dev",
+      "lang": "pt",
+      "why": "Usa uma falha de comunicação para explicar a escolha entre responder e garantir dados atualizados."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=0nVVGB-dnnM",
+      "title": "Você sabe o que é consistência Eventual?",
+      "channel": "bernas_dev",
+      "lang": "pt",
+      "why": "Explica por que dois serviços podem mostrar valores diferentes até as atualizações se propagarem."
+    }
+  ],
+  "microsservicos": [
+    {
+      "url": "https://www.youtube.com/watch?v=8g0_S0jkAGs",
+      "title": "Monolito vs Microsserviços: qual DESTRÓI seu projeto se você errar a escolha?",
+      "channel": "Go Dev",
+      "lang": "pt",
+      "why": "Ajuda a avaliar quando vale a pena dividir uma aplicação em serviços."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=hZlotM0XaOY",
+      "title": "Microsserviços e monólitos: um debate sobre arquitetura | 🎙️ Zupcast 🎧",
+      "channel": "Zup",
+      "lang": "pt",
+      "why": "Reúne experiências de equipes para ilustrar as vantagens e os custos de cada arquitetura."
+    }
+  ],
+  "eventos": [
+    {
+      "url": "https://www.youtube.com/watch?v=eNvBT5lhBmA",
+      "title": "Arquitetura orientada a eventos em 15 minutos",
+      "channel": "AWS Developers LATAM",
+      "lang": "pt",
+      "why": "Compara publicação e assinatura, filas e fluxos de eventos em uma introdução curta."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=KhQOtH0wBZU",
+      "title": "O Que é Apache Kafka? Mensageria Distribuída Explicada em menos de 2 minutos🚀",
+      "channel": "Engenharia de Dados | Data Engineer Help",
+      "lang": "pt",
+      "why": "Apresenta em menos de dois minutos o papel do Kafka na troca de mensagens."
+    }
+  ],
+  "saga-cqrs": [
+    {
+      "url": "https://www.youtube.com/watch?v=Q5qZVWTQQOE",
+      "title": "Padrão SAGA | Orquestrando diferentes microsserviços",
+      "channel": "Augusto Galego",
+      "lang": "pt",
+      "why": "Mostra como coordenar uma operação que passa por vários microsserviços."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=WjN4ljhchx0",
+      "title": "O QUE TODOS DEVERIAM SABER SOBRE CQRS",
+      "channel": "Lucas Gertel",
+      "lang": "pt",
+      "why": "Explica por que separar os comandos que alteram dados das consultas que os leem."
+    }
+  ],
+  "multi-regiao": [
+    {
+      "url": "https://www.youtube.com/watch?v=ppNbu_ISeY4",
+      "title": "Multi-Cloud ou Multi-Região: Qual a melhor estratégia para sua app na nuvem?",
+      "channel": "Domine AWS com Henrylle Maia",
+      "lang": "pt",
+      "why": "Ajuda a distinguir o uso de várias regiões do uso de vários provedores de nuvem."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=hd-wWchzRpI",
+      "title": "Backup não é o bastante: As 4 Estratégias de Disaster Recovery na AWS",
+      "channel": "Eximia - Excelência Tecnológica",
+      "lang": "pt",
+      "why": "Compara quatro estratégias da AWS para recuperar uma aplicação após um desastre."
+    }
+  ],
+  "deploy-observabilidade": [
+    {
+      "url": "https://www.youtube.com/watch?v=jF93MogxfFo",
+      "title": "Como atualizar aplicações na AWS  utilizando deploy Blue/Green?  Como funciona o deploy Blue/Green ?",
+      "channel": "Douglas Mugnos",
+      "lang": "pt",
+      "why": "Mostra como alternar entre dois ambientes ao publicar uma nova versão na AWS."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=8HDpAUAKVAU",
+      "title": "O que é Deploy Canário ou Canary Deploy?",
+      "channel": "Full Cycle",
+      "lang": "pt",
+      "why": "Explica como testar uma versão nova com uma parcela dos usuários."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=qffRr6b908w",
+      "title": "Monitoramento e Observabilidade (Logs, Métricas e Traces)",
+      "channel": "O Back Dev",
+      "lang": "pt",
+      "why": "Ajuda a distinguir o que logs, métricas e rastros de requisições revelam sobre uma aplicação."
+    }
+  ],
+  "aws-intro": [
+    {
+      "url": "https://www.youtube.com/watch?v=JUz68i6nmOQ",
+      "title": "AWS para Iniciantes: Como Ela Funciona na Prática (Regiões, AZ e Estrutura Global)",
+      "channel": "Cloud Café & DevOps",
+      "lang": "pt",
+      "why": "Explica como a AWS organiza sua infraestrutura em regiões e zonas de disponibilidade."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=ENSyOdGPxOk",
+      "title": "Explorando os principais serviços da AWS",
+      "channel": "Cloud Treinamentos | by UpperStack",
+      "lang": "pt",
+      "why": "Apresenta os principais serviços da AWS e para que servem."
+    }
+  ],
+  "azure-intro": [
+    {
+      "url": "https://www.youtube.com/watch?v=7KPm8JE1x1A",
+      "title": "Cloud Computing na Prática: Fundamentos, Oportunidades e Primeiros Passos com Azure",
+      "channel": "DIO",
+      "lang": "pt",
+      "why": "Introduz os conceitos de disponibilidade, escala e custo para quem começa no Azure."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=_i14uREz0-U",
+      "title": "AZ-900 | Aula 04 | Curso Completo | Microsoft Azure Fundamentals | Preparação para o Exame AZ900",
+      "channel": "Henrique Eduardo Souza",
+      "lang": "pt",
+      "why": "Mostra como criar um App Service e uma conta de armazenamento no portal."
+    }
+  ],
+  "encurtador-url": [
+    {
+      "url": "https://www.youtube.com/watch?v=C4iBjXKIFkI",
+      "title": "SYSTEM DESIGN | COMO CRIAR UM ENCURTADOR DE URL (EP.01)",
+      "channel": "Gabriel Ferrari",
+      "lang": "pt",
+      "why": "Parte do problema de encurtar links para desenhar os principais componentes da solução."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=JHavVCLQT4k",
+      "title": "System Design: Encurtador de URL - Desafio Real de Entrevista RESOLVIDO",
+      "channel": "Leonardo Zamariola",
+      "lang": "pt",
+      "why": "Mostra como estimar o volume de acessos e justificar decisões para atender bilhões de links."
+    }
+  ]
+}

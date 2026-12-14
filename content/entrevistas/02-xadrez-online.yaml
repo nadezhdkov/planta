@@ -1,0 +1,59 @@
+title: Xadrez online
+nivel: junior
+resumo: Dois jogadores, turnos e avisar o outro que é a vez dele. O exemplo do vídeo do Augusto Galego.
+videos: tempo-real
+enunciado: |
+  Projete um xadrez online para dois jogadores. Cada um joga do seu navegador. Quando um jogador faz a jogada,
+  o outro precisa ver e só então pode jogar. Ninguém pode jogar fora da vez.
+passos:
+  - id: requisitos
+    titulo: Requisitos
+    pergunta: Liste os requisitos funcionais e não funcionais. Que perguntas faria?
+    dicas:
+      - Tem relógio? Partidas ranqueadas? Espectadores? Quantas partidas ao mesmo tempo?
+      - Quão rápido o adversário precisa ver a jogada?
+    referencia: |
+      **Funcionais**: criar/entrar numa partida; fazer jogada válida na sua vez; ver a jogada do adversário; fim de jogo.
+      **Não funcionais**: o adversário vê a jogada em até ~1-2 s; nenhuma jogada pode ser perdida ou duplicada;
+      digamos 100 mil partidas simultâneas.
+  - id: estimativa
+    titulo: Estimativa
+    pergunta: Quantas jogadas por segundo o sistema recebe?
+    dicas:
+      - Uma partida tem ~40 jogadas de cada lado em ~20 minutos.
+    referencia: |
+      80 jogadas ÷ 1.200 s ≈ 0,067 jogada/s por partida. × 100 mil partidas ≈ **6.700 jogadas/s** de escrita.
+      Com polling a cada 2 s e 200 mil jogadores: 200.000 ÷ 2 = **100 mil leituras/s** só para perguntar "tem novidade?".
+      Isso já mostra o custo do polling.
+  - id: api
+    titulo: API
+    pergunta: Quais endpoints? Onde fica a regra "é a sua vez"?
+    dicas:
+      - O cliente pode ser modificado. Quem decide se a jogada vale?
+    referencia: |
+      `POST /partidas` → cria; `POST /partidas/{id}/entrar`;
+      `POST /partidas/{id}/jogadas { "de": "e2", "para": "e4", "numero": 12 }` → `201` ou `409` (não é sua vez / número errado);
+      `GET /partidas/{id}` → estado completo. A regra mora **no servidor**; o app só esconde o botão.
+  - id: dados
+    titulo: Dados
+    pergunta: Que tabelas? Como evitar que duas jogadas iguais (clique duplo) sejam gravadas?
+    referencia: |
+      `partidas(id, jogador_brancas, jogador_pretas, vez, status, atualizada_em)`,
+      `jogadas(partida_id, numero, de, para, PRIMARY KEY (partida_id, numero))`.
+      A chave `(partida_id, numero)` impede duas jogadas com o mesmo número: o clique duplo vira erro de chave duplicada.
+  - id: desenho
+    titulo: Desenho
+    pergunta: Como o jogador 2 fica sabendo da jogada? Desenhe com polling e depois com WebSocket.
+    dicas:
+      - Com vários servidores de WebSocket, como achar o servidor onde o adversário está conectado?
+    referencia: |
+      **Versão 1 (polling)**: o navegador faz `GET /partidas/{id}` a cada 2 s. Simples e suficiente para começar.
+      **Versão 2 (WebSocket)**: cada jogador mantém uma conexão aberta com um servidor de tempo real. Ao gravar a jogada,
+      a API publica `partida:{id}` num pub/sub (Redis); o servidor onde o adversário está conectado recebe e envia pela conexão.
+  - id: tradeoffs
+    titulo: Trade-offs e falhas
+    pergunta: E se o aviso se perder? E se a conexão cair no meio da partida?
+    referencia: |
+      O banco é a **fonte da verdade**: a jogada é gravada antes de avisar. Se o aviso se perder, o cliente se reconecta e
+      faz `GET /partidas/{id}` para se atualizar. Polling = simples e caro em escala; WebSocket = rápido, mas exige guardar
+      conexões e lidar com reconexão. Para xadrez, polling é uma resposta defensável para júnior.

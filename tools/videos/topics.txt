@@ -1,0 +1,27 @@
+cliente-servidor | Cliente e servidor: o que acontece quando você abre um site
+http-e-apis | HTTP, REST e APIs (métodos, status code, JSON)
+banco-de-dados | Banco de dados relacional, SQL básico e índices
+dns-e-rede | DNS, IP, TCP/UDP e latência
+cache | Cache (o que é, cache-aside, TTL, Redis)
+filas-e-workers | Filas de mensagens, workers e processamento assíncrono
+tempo-real | Polling, long polling, Server-Sent Events e WebSockets
+como-entrevista | Como fazer uma entrevista de System Design (requisitos funcionais e não funcionais)
+escala | Escalabilidade vertical vs horizontal
+load-balancer | Load balancer (balanceador de carga)
+api-gateway | API Gateway e rate limiting
+sql-vs-nosql | SQL vs NoSQL
+blob-e-cdn | Object storage (S3/Blob) e CDN
+estimativas | Estimativas back-of-the-envelope em System Design
+falhas | Gargalos, ponto único de falha e tolerância a falhas
+serverless | Serverless e AWS Lambda / Azure Functions
+replicacao | Replicação de banco de dados (réplicas de leitura)
+sharding | Sharding e particionamento de banco de dados
+cap | Teorema CAP e consistência eventual
+microsservicos | Monólito vs microsserviços
+eventos | Mensageria, pub/sub, Kafka e arquitetura orientada a eventos
+saga-cqrs | Padrão Saga e CQRS
+multi-regiao | Multi-região, alta disponibilidade e disaster recovery
+deploy-observabilidade | Deploy blue/green e canary, observabilidade (logs, métricas, traces)
+aws-intro | Introdução à AWS para iniciantes (principais serviços)
+azure-intro | Introdução ao Azure para iniciantes (principais serviços)
+encurtador-url | System design de encurtador de URL

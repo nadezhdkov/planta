@@ -1,0 +1,82 @@
+title: Chat entre duas pessoas
+nivel: pleno
+resumo: Enviar uma mensagem e saber quando ela chegou ao outro celular e quando foi lida.
+videos: tempo-real
+enunciado: |
+  Projete uma conversa de texto como no WhatsApp. Ana manda “Já chegou?” para Beto,
+  que está sem sinal. Quando ele voltar à rede e abrir a conversa, o que Ana vai ver?
+passos:
+  - id: requisitos
+    titulo: Requisitos
+    pergunta: O que significa cada marca ao lado da mensagem? Que garantias você combinaria com o entrevistador?
+    dicas:
+      - Beto pode receber a mensagem com a conversa fechada.
+      - Vamos considerar um celular por pessoa. Precisamos de grupos ou fotos?
+    referencia: |
+      **Funcionais**. Ana envia texto e os dois podem consultar o histórico. A mensagem aparece como
+      **enviada** quando o servidor a salva, **entregue** quando o app de Beto confirma que a recebeu
+      e **lida** quando ele abre a conversa e o app exibe a mensagem.
+
+      **Não funcionais**. Com os dois conectados, a meta é entregar em até 1 segundo.
+      Uma mensagem confirmada deve sobreviver à queda da conexão e aparecer uma só vez no histórico.
+      Só os dois participantes podem acessar a conversa.
+  - id: estimativa
+    titulo: Estimativa
+    pergunta: Com 1 milhão de pessoas enviando 54 mensagens cada por dia, quantas chegam por segundo? Quanto ocupa o histórico de 30 dias?
+    dicas:
+      - Conte cada mensagem uma vez, pelo lado de quem envia.
+      - Reserve 1 kB por mensagem, incluindo texto, identificadores e horários. Use 1 kB = 1.000 bytes.
+    referencia: |
+      - Por dia chegam 1.000.000 × 54 = **54.000.000 de mensagens**.
+      - Um dia tem 24 × 60 × 60 = 86.400 segundos. A média é 54.000.000 ÷ 86.400 = **625 mensagens/s**.
+      - Se cada mensagem gerar um aviso de entrega e um de leitura, serão mais 625 × 2 = **1.250 avisos/s** em média, sem agrupar avisos.
+      - O histórico cresce 54.000.000 × 1 kB = 54 GB por dia. Em 30 dias são 54 × 30 = **1.620 GB**, sem índices nem cópias extras.
+  - id: api
+    titulo: API
+    pergunta: Como Ana envia o texto? Como o celular de Beto busca as novidades e confirma a leitura?
+    dicas:
+      - O celular de Ana pode criar um identificador antes mesmo de ter sinal.
+    referencia: |
+      O servidor identifica a pessoa pela sessão e verifica se ela participa da conversa.
+
+      - `POST /conversas/7/mensagens { "idLocal": "a9", "texto": "Já chegou?" }` → `201 { "numero": 42 }`.
+      - `GET /conversas/7/mensagens?apos=41` → `200` com as mensagens a partir da 42, em ordem, com seus estados.
+      - `PUT /conversas/7/mensagens/42/estado { "estado": "entregue" }` → `204`. Ao exibir o texto, o app repete a chamada com `"lida"`. Só o destinatário pode confirmar.
+  - id: dados
+    titulo: Dados
+    pergunta: Como ordenar a conversa e evitar uma segunda cópia se Ana tentar enviar de novo?
+    dicas:
+      - O número da mensagem serve para ordenar. O identificador local serve para reconhecer uma nova tentativa.
+    referencia: |
+      Guarde `conversas(id, pessoa_a, pessoa_b, ultimo_numero)` e
+      `mensagens(conversa_id, numero, autor_id, id_local, texto, entregue_em, lida_em)`.
+
+      A chave `(conversa_id, numero)` facilita buscar o histórico em ordem. O banco incrementa o contador
+      da conversa e salva a mensagem na mesma transação. Uma regra de unicidade em `(autor_id, id_local)`
+      permite devolver o número original se o app repetir o envio.
+  - id: desenho
+    titulo: Desenho
+    pergunta: Desenhe o caminho da mensagem até Beto e o caminho do aviso de leitura até Ana. E se Beto estiver sem sinal?
+    dicas:
+      - Uma conexão WebSocket permite que o servidor mande novidades ao app sem esperar uma consulta.
+    referencia: |
+      **Envio**. App de Ana → API → banco. Depois de salvar, a API confirma o envio para Ana e publica
+      um aviso no canal de Beto. O servidor que mantém o WebSocket de Beto escuta esse canal e repassa a mensagem.
+
+      **Reconexão**. Sem sinal, Beto perde o aviso. Ao voltar, o app abre a conexão e busca no banco, pela API,
+      tudo que vem depois do último número salvo sem lacunas. Se a mesma mensagem chegar pelos dois caminhos,
+      o app usa o número para mostrá-la uma vez.
+
+      **Volta**. A cada confirmação de Beto, a API salva o estado e avisa Ana pelo canal dela.
+  - id: tradeoffs
+    titulo: Trade-offs e falhas
+    pergunta: E se o aviso de leitura chegar antes do de entrega? Como Ana descobre uma leitura se perdeu o aviso?
+    dicas:
+      - Buscar só as mensagens novas atualiza o estado da mensagem 42 que Ana já tem?
+    referencia: |
+      **Fora de ordem**. Ler implica ter recebido. O servidor e o app só deixam o estado avançar.
+      Se a entrega chegar depois, o horário pode ser preenchido sem apagar a leitura.
+
+      **Aviso perdido**. Ao reabrir a conversa, Ana pode buscar de novo a página que contém a mensagem 42.
+      Isso é simples, mas transfere textos repetidos. Para conversas longas, vale guardar um registro de
+      mudanças e pedir só os estados alterados desde a última consulta.

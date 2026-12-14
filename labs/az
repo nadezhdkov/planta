@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# The official Azure CLI, run in Docker and pointed at Azurite (Azure Storage imitation on your machine).
+# Use it like the real one:  ./labs/az storage container list
+# The connection string is Azurite's public development account, not a real secret.
+set -euo pipefail
+CONN="DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://127.0.0.1:10000/devstoreaccount1;QueueEndpoint=http://127.0.0.1:10001/devstoreaccount1;TableEndpoint=http://127.0.0.1:10002/devstoreaccount1;"
+exec docker run --rm -i --network host -e AZURE_STORAGE_CONNECTION_STRING="$CONN" -e AZURE_CORE_ONLY_SHOW_ERRORS=true \
+  -v "$PWD:/work" -w /work mcr.microsoft.com/azure-cli az "$@"

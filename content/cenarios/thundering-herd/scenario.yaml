@@ -1,0 +1,17 @@
+nodes:
+  - { id: users, kind: client, x: 0, y: 160, params: { rps: 2000 } }
+  - { id: lb, kind: loadBalancer, x: 220, y: 160 }
+  - { id: api1, kind: server, label: API 1, x: 440, y: 40 }
+  - { id: api2, kind: server, label: API 2, x: 440, y: 160 }
+  - { id: api3, kind: server, label: API 3, x: 440, y: 280 }
+  - { id: cache, kind: cache, x: 680, y: 160, params: { hitRate: 0.95, hotShare: 0.7, ttl: 15 } }
+  - { id: db, kind: database, x: 900, y: 160, params: { capacity: 400, latency: 20 } }
+edges:
+  - [users, lb]
+  - [lb, api1]
+  - [lb, api2]
+  - [lb, api3]
+  - [api1, cache]
+  - [api2, cache]
+  - [api3, cache]
+  - [cache, db]

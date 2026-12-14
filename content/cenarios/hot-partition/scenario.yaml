@@ -1,0 +1,13 @@
+nodes:
+  - { id: users, kind: client, x: 0, y: 200, params: { rps: 1600 } }
+  - { id: router, kind: loadBalancer, label: Shard router, x: 240, y: 200, params: { hotShare: 0.4 } }
+  - { id: shard1, kind: database, label: Shard 1, x: 520, y: 20, params: { capacity: 500 } }
+  - { id: shard2, kind: database, label: Shard 2, x: 520, y: 140, params: { capacity: 500 } }
+  - { id: shard3, kind: database, label: Shard 3, x: 520, y: 260, params: { capacity: 500 } }
+  - { id: shard4, kind: database, label: Shard 4, x: 520, y: 380, params: { capacity: 500 } }
+edges:
+  - [users, router]
+  - [router, shard1]
+  - [router, shard2]
+  - [router, shard3]
+  - [router, shard4]

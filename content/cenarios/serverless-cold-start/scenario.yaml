@@ -1,0 +1,9 @@
+nodes:
+  - { id: users, kind: client, x: 0, y: 120, params: { rps: 200, burst: true } }
+  - { id: gw, kind: apiGateway, label: API Gateway, x: 240, y: 120 }
+  - { id: fn, kind: function, label: Função, x: 480, y: 120, params: { concurrency: 20, latency: 80, coldStartMs: 800, idleS: 6 } }
+  - { id: table, kind: nosql, label: Tabela, x: 720, y: 120, params: { capacity: 2000 } }
+edges:
+  - [users, gw]
+  - [gw, fn]
+  - [fn, table]

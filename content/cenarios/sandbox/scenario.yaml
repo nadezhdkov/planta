@@ -1,0 +1,7 @@
+nodes:
+  - { id: users, kind: client, x: 0, y: 120, params: { rps: 500 } }
+  - { id: api, kind: server, label: API, x: 260, y: 120 }
+  - { id: db, kind: database, x: 520, y: 120 }
+edges:
+  - [users, api]
+  - [api, db]

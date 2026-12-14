@@ -1,0 +1,12 @@
+nodes:
+  - { id: users, kind: client, x: 0, y: 120, params: { rps: 1500 } }
+  - { id: lb, kind: loadBalancer, x: 240, y: 120 }
+  - { id: api1, kind: server, label: API 1, x: 480, y: 30 }
+  - { id: api2, kind: server, label: API 2, x: 480, y: 210 }
+  - { id: db, kind: database, x: 720, y: 120, params: { capacity: 3000 } }
+edges:
+  - [users, lb]
+  - [lb, api1]
+  - [lb, api2]
+  - [api1, db]
+  - [api2, db]

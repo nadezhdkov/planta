@@ -1,0 +1,88 @@
+title: Motoristas próximos
+nivel: senior
+resumo: Encontrar motoristas livres perto do passageiro e reservar um deles para a corrida.
+videos: sharding
+enunciado: |
+  Projete a parte de um app como o Uber que procura motoristas. Bia pede uma corrida
+  na saída de um show. Há muita gente pedindo ao mesmo tempo e os carros estão em movimento.
+  Como encontrar alguém por perto sem reservar o mesmo carro para duas pessoas?
+passos:
+  - id: requisitos
+    titulo: Requisitos
+    pergunta: O que conta como perto? Até quando podemos confiar na última posição de um carro? Quando a corrida está confirmada?
+    dicas:
+      - O carro mais perto em linha reta pode estar do outro lado de um rio.
+      - Separe a busca por candidatos da confirmação da corrida.
+    referencia: |
+      **Funcionais**. Receber a posição dos motoristas, buscar os livres num raio de 2 km e oferecer
+      a corrida a um por vez, começando pelo mais próximo em linha reta. O motorista precisa aceitar.
+      Vamos deixar o cálculo de rotas e preços para outra etapa.
+
+      **Não funcionais**. A meta é encontrar candidatos em até 500 ms. Ignore posições com mais de
+      15 segundos. Um motorista só pode ter uma reserva ou corrida ativa por vez.
+  - id: estimativa
+    titulo: Estimativa
+    pergunta: Se 120 mil motoristas enviam a posição a cada 5 segundos, quantas atualizações chegam por segundo? Quanto custa guardar o histórico de um dia?
+    dicas:
+      - Suponha esse total de motoristas conectados o dia inteiro e 100 bytes por posição.
+      - Compare guardar todas as posições com guardar só a última de cada motorista.
+    referencia: |
+      - Em média chegam 120.000 ÷ 5 = **24.000 atualizações/s**.
+      - Um dia tem 24 × 60 × 60 = 86.400 segundos. São 24.000 × 86.400 = **2.073.600.000 posições por dia**.
+      - O histórico ocupa 2.073.600.000 × 100 B = 207.360.000.000 B = **207,36 GB por dia**.
+      - Só a última posição ocupa 120.000 × 100 B = 12.000.000 B = **12 MB**.
+        Usamos unidades decimais e deixamos de fora os índices e as cópias extras.
+  - id: api
+    titulo: API
+    pergunta: Como atualizar a posição, pedir a corrida e aceitar a oferta? O que o app recebe se a oferta já venceu?
+    dicas:
+      - A busca pode levar menos de um segundo, mas a resposta do motorista pode demorar.
+    referencia: |
+      - `PUT /motoristas/me/posicao { "lat": -3.73, "lon": -38.52, "coletadaEm": "2026-05-10T21:00:00Z" }` → `204`. A sessão identifica o motorista.
+      - `POST /corridas { "origem": { "lat": -3.731, "lon": -38.521 } }` → `202 { "id": 73, "estado": "buscando" }`.
+      - O app do motorista recebe a oferta 95. Ele envia `POST /ofertas/95/aceitar` → `200` com a corrida ou `409` se a oferta venceu.
+      - `GET /corridas/73` → `200` com o estado atual para Bia acompanhar o pedido.
+  - id: dados
+    titulo: Dados
+    pergunta: Como encontrar carros sem percorrer o mapa inteiro? Onde guardar a reserva?
+    dicas:
+      - Imagine uma grade de quadrados de 1 km de lado sobre a cidade.
+      - Bia pode estar a poucos metros da borda de um quadrado.
+    referencia: |
+      **Busca**. Guarde `posicoes(motorista_id, lat, lon, coletada_em, celula)` e um índice que liga
+      cada célula da grade aos IDs dos motoristas nela. Ao receber uma posição mais recente, atualize
+      o registro e, se o carro mudou de célula, transfira o ID para a nova lista. Ignore posições antigas
+      que chegaram atrasadas.
+
+      **Reserva**. No banco, guarde `corridas(id, passageiro_id, origem, estado)` e
+      `ofertas(id, corrida_id, motorista_id, estado, expira_em)`. Um índice único por motorista e outro
+      por corrida, ambos restritos às ofertas reservadas ou em andamento, evitam duas alocações ativas.
+  - id: desenho
+    titulo: Desenho
+    pergunta: Desenhe o caminho das posições e o do pedido de Bia. Quais quadrados consultar? Como escolher um motorista?
+    dicas:
+      - Um círculo de 2 km de raio pode alcançar células além das vizinhas imediatas.
+    referencia: |
+      **Posições**. Celular → API de localização → índice da grade. Para dividir o trabalho entre servidores
+      (*sharding*), distribua as células pela chave de cada uma. Um servidor pode cuidar de várias células.
+
+      **Busca**. A API consulta em paralelo os servidores das células que tocam o círculo de 2 km,
+      inclusive do outro lado de uma divisão entre servidores. Junta os IDs sem repetições, confere
+      a última posição, descarta dados vencidos e calcula a distância até Bia. Os cantos dos quadrados
+      podem ficar fora do círculo, então descarte também quem estiver além dos 2 km.
+
+      **Escolha**. Em ordem de distância, tente reservar um motorista livre no banco. Se outro pedido
+      já o reservou, tente o próximo. Avise o motorista só depois de salvar a reserva.
+  - id: tradeoffs
+    titulo: Trade-offs e falhas
+    pergunta: O que muda na saída do show? E se o motorista aceitar depois que a oferta passou para outra pessoa?
+    dicas:
+      - Dividir a cidade em áreas iguais garante o mesmo volume de pedidos em cada servidor?
+    referencia: |
+      **Concentração de pedidos**. Uma célula lotada pode sobrecarregar um servidor. Dividi-la em células
+      menores e distribuí-las entre servidores reparte o trabalho, mas cada busca precisa consultar mais listas.
+
+      **Oferta vencida**. Ao aceitar, o banco só muda a oferta de reservada para em andamento se ela ainda
+      pertence àquele motorista e está dentro do prazo. Na mesma transação, confirma a corrida.
+      Ao vencer o prazo, o sistema só libera a reserva se ela continuar pendente. Assim pode tentar outro
+      motorista e recusar uma resposta atrasada sem desfazer a nova reserva.

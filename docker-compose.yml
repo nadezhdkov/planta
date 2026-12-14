@@ -1,0 +1,32 @@
+# Free tools that run on your machine. Start what you need, e.g.: docker compose up -d drawio
+services:
+  # draw.io editor used by the "Desenhar" page (http://localhost:8081)
+  drawio:
+    image: jgraph/drawio:latest
+    ports: ["127.0.0.1:8081:8080"]
+    restart: unless-stopped
+
+  # AWS imitation for the labs (S3, SQS, Lambda, DynamoDB...) at http://localhost:4566
+  localstack:
+    image: localstack/localstack:latest
+    ports: ["127.0.0.1:4566:4566"]
+    environment:
+      - SERVICES=s3,sqs,lambda,dynamodb,sns,apigateway,logs,iam,sts
+      - LOCALSTACK_AUTH_TOKEN=${LOCALSTACK_AUTH_TOKEN:-}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+
+  # Free, open-source AWS imitation (moto) for when LocalStack asks for an account. http://localhost:5000
+  moto:
+    image: motoserver/moto:latest
+    ports: ["127.0.0.1:5000:5000"]
+    environment:
+      # Lambda functions run in their own containers, started through the host's Docker.
+      - MOTO_DOCKER_NETWORK_MODE=host
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+
+  # Azure Storage imitation (Blob, Queue, Table) at ports 10000-10002
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:latest
+    ports: ["127.0.0.1:10000:10000", "127.0.0.1:10001:10001", "127.0.0.1:10002:10002"]

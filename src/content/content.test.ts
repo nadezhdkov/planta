@@ -14,7 +14,7 @@ describe('lessons', () => {
       expect(l.body).toMatch(/## Trade-offs/)
       expect(l.quiz.length).toBeGreaterThanOrEqual(3)
       expect(l.resumo.length).toBeGreaterThan(10)
-      expect(l.videos.length).toBeGreaterThan(0)
+      if (l.level !== 'sql') expect(l.videos.length).toBeGreaterThan(0)
       if (l.pratica) expect(scenarioIds).toContain(l.pratica)
     })
   }

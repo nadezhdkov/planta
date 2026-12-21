@@ -67,6 +67,18 @@ Com **CQRS**, você separa os **comandos**, que pedem mudanças como cancelar a 
 
 Você pode usar cada ideia sozinha. Para um cadastro simples com poucas consultas e um banco, comece com uma transação local e uma consulta direta. Evite manter duas versões dos dados sem um benefício que consiga medir.
 
+## Aprofunde: CQRS de verdade e Event Sourcing
+
+**A assimetria.** Em quase todo sistema há muito mais leituras do que escritas, e a leitura costuma ser mais cara: mostrar um produto agrega estoque, vendedor, avaliações, frete, preço, perguntas e impostos (muitas tabelas), enquanto uma escrita toca uma ou duas. Leitura e escrita disputam CPU, memória, conexões e disco no mesmo banco.
+
+**O que tentar antes:** servidor maior (a consulta continua lenta por natureza), **índices** (melhoram a leitura, pioram a escrita) e **réplicas de leitura**. Réplicas separam o acesso, mas **não são CQRS**: a separação fica só no banco. Relatórios pesados (faturamento por cidade e categoria dos últimos 90 dias) ainda travam tudo.
+
+**CQRS:** dois serviços, cada um com seu banco. O de **comandos** escreve num banco relacional, que é a **fonte da verdade**. O de **consultas** lê de um banco **desnormalizado** (MongoDB, Elasticsearch), com dados já agregados e duplicados. O API gateway manda `GET` para a leitura e `POST`/`PUT`/`DELETE` para a escrita. A sincronização é feita por **CDC** (uma ferramenta como o Debezium lê o log do banco e publica as mudanças no Kafka) ou por publicação em fila. O preço é a **consistência eventual**: o dado novo demora milissegundos ou segundos para aparecer. Pode ser aplicado só em **partes** do sistema.
+
+**Event Sourcing.** No CRUD, um `UPDATE` sobrescreve o estado e a história se perde. No Event Sourcing, cada mudança vira um **evento imutável** (`ContaAberta`, `DepositoRealizado`, `SaqueRealizado`) gravado num *event store*, em uma sequência por entidade (`account-123`). O **estado atual** é consequência dos eventos e é mantido num banco de leitura por **projeções**, que são consumidores dos eventos. Como reler todos os eventos seria caro, guardam-se **snapshots** (o estado consolidado a cada N eventos). Vantagens: o **replay** (refazer a linha do tempo com uma regra nova), a **auditoria** completa e várias projeções (uma para a tela, outra para BI, outra para busca). Regra de ouro: **decisões de negócio** (sacar? aprovar?) leem a fonte da verdade, nunca a projeção, que pode estar atrasada.
+
+Para a dupla escrita (gravar no banco **e** publicar o evento) veja a lição de **Outbox**.
+
 ## Na entrevista
 
 Quem entrevista quer ver a diferença entre uma recusa e uma resposta perdida. Se a cobrança demorou demais, consulte o resultado pelo código antes de decidir se precisa estornar. Mostre como guardar o estado da saga e o aviso da próxima etapa na mesma transação local. Um processo pode enviar esse aviso depois, mesmo se o serviço reiniciar.

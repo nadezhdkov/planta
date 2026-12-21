@@ -9,10 +9,11 @@ rápido, vídeos em português e uma prática: mexer no simulador, desenhar no d
 
 | Página | O que faz |
 |---|---|
-| **Trilha** | 24 lições em três níveis (Júnior, Pleno, Sênior), com teste rápido e progresso salvo no navegador |
+| **Trilha** | 38 lições em quatro trilhas (Júnior, Pleno, Sênior e **SQL**), com teste rápido e progresso salvo no navegador |
+| **Playground SQL** | SQLite rodando no navegador com a loja de exemplo e 22 exercícios com conferência automática |
 | **Simulador** | Monte arquiteturas com peças (servidor, Lambda, fila, cache, CDN, S3, DynamoDB…), rode tráfego e veja gargalos, erros, latência e um custo mensal aproximado. Troca os nomes entre Genérico / AWS / Azure |
 | **Nuvem** | Tradutor AWS ↔ Azure ↔ ideia genérica, com analogia e "quando não usar" |
-| **Entrevistas** | 5 problemas guiados em 6 passos (encurtador de URL, xadrez online, chat, fotos, motoristas próximos), com resposta de referência |
+| **Entrevistas** | 8 problemas guiados em 6 passos (encurtador de URL, xadrez online, chat, fotos, motoristas próximos, Google Drive, YouTube e bilheteria), com resposta de referência |
 | **Desenhar** | draw.io embutido (com ícones AWS e Azure), salva no navegador, exporta `.drawio` e SVG |
 | **Caderno** | Quadros do Excalidraw para rabiscar e explicar com suas palavras |
 | **Laboratórios** | Comandos reais da AWS CLI e da Azure CLI contra imitações locais e gratuitas (moto, Azurite; LocalStack opcional) |
@@ -53,4 +54,6 @@ simulador se comporta como os textos dizem.
 - [draw.io](https://github.com/jgraph/drawio) (Apache-2.0), [Excalidraw](https://github.com/excalidraw/excalidraw) (MIT),
   [moto](https://github.com/getmoto/moto) (Apache-2.0), [Azurite](https://github.com/Azure/Azurite) (MIT).
 - Vídeos: canais citados em cada lição; escolhidos com ajuda do Codex e conferidos.
+- Resumos de 24 vídeos em português (Renato Augusto, Augusto Galego e Fernanda Kipper) alimentaram as seções "Aprofunde", as lições de senhas, outbox e arquitetura limpa e as entrevistas de Google Drive, YouTube e bilheteria.
+- A trilha de SQL é original, com exemplos conferidos no SQLite.
 - Rascunhos das lições Pleno/Sênior e de 3 entrevistas feitos com o Codex e revisados.

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowLeft, ArrowRight, CircleCheck, NotebookPen, PenTool, Workflow } from 'lucide-vue-next'
+import { Database, ArrowLeft, ArrowRight, CircleCheck, NotebookPen, PenTool, Workflow } from 'lucide-vue-next'
 import { computed } from 'vue'
 import { LESSONS, LEVELS, findLesson, renderMarkdown } from '../content/lessons'
 import { progress } from '../progress'
@@ -51,6 +51,7 @@ function onQuiz(score: number) {
       <h2>Praticar agora</h2>
       <div class="actions">
         <RouterLink v-if="lesson.pratica" :to="`/simulador/${lesson.pratica}`" class="btn primary"><Workflow :size="17" /> Abrir no simulador</RouterLink>
+        <RouterLink v-if="lesson.level === 'sql'" to="/sql" class="btn primary"><Database :size="17" /> Playground SQL</RouterLink>
         <RouterLink to="/desenhar" class="btn"><PenTool :size="17" /> Desenhar no draw.io</RouterLink>
         <RouterLink to="/caderno" class="btn"><NotebookPen :size="17" /> Anotar no caderno</RouterLink>
       </div>

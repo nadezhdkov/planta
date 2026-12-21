@@ -67,6 +67,22 @@ Para uma foto pública, o servidor pode mandar o cabeçalho HTTP `Cache-Control:
 
 Se a foto mudar, publique `bolo-v2.jpg` e troque o link no cardápio. Para um documento particular, evite a regra pública da foto. Confira a permissão de leitura e use `Cache-Control: no-store` quando a resposta não deve ser armazenada em cache.
 
+## Aprofunde: enviar arquivos grandes sem passar pelo servidor
+
+Mandar um vídeo de 2 GB no corpo de uma requisição para a sua API não funciona: esbarra no limite de tamanho (erro `413`), em timeouts (`408`, `504`), na sobrecarga do servidor e, se for em base64, num aumento de cerca de 33% no tamanho. E se a conexão cair aos 99%, recomeça do zero.
+
+**O desenho que se repete em Google Drive e YouTube:**
+
+1. O cliente envia à API **só os metadados** (nome, tamanho, tipo). A API cria o registro com status `pending` e pede ao armazenamento de objetos uma **URL pré-assinada por parte** (*multipart upload*).
+2. O cliente divide o arquivo em partes (algo como 5 a 10 MB) e envia **cada parte direto ao S3**, sem passar pelo seu servidor.
+3. Se a conexão cair, uma consulta de partes já recebidas (`list parts`) mostra o que falta, e o envio **continua de onde parou**.
+4. Ao terminar, o armazenamento avisa (evento), e uma função atualiza o registro para `completed`.
+5. Para baixar, a API gera uma **URL pré-assinada de leitura, com validade**. O endereço real do arquivo nunca é exposto.
+
+**Vídeo:** depois do upload, uma etapa de **transcodificação** gera versões em várias resoluções, divididas em segmentos curtos (2 a 6 segundos), mais um **manifesto** que lista tudo. O player lê o manifesto, mede a banda e **troca de resolução a cada segmento** (*streaming adaptativo*, em formatos como DASH ou HLS). A **CDN** guarda manifesto e segmentos para o S3 não ser acessado a cada visualização.
+
+**Contas rápidas** (cálculo de guardanapo): 20 milhões de usuários com 15 GB cada são cerca de 300 PB. 3 milhões de uploads por dia são cerca de 35 escritas por segundo no banco, o que um PostgreSQL comum aguenta sem esforço. O arquivo mora no armazenamento de objetos; o **banco guarda só os metadados** e o link.
+
 ## Na entrevista
 
 Desenhe o envio e a leitura separadamente. Explique quem autoriza cada operação. Depois faça a conta de quantas leituras chegam ao bucket. Se cada pessoa abrir um arquivo diferente uma única vez, quanto a CDN vai conseguir reaproveitar?

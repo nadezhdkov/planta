@@ -69,6 +69,27 @@ Se a resposta trouxer o cabeçalho `Retry-After: 5`, espere cinco segundos antes
 
 O gateway também pode ficar sobrecarregado. Ele acrescenta uma etapa a cada pedido e precisa continuar disponível. Para uma API pequena com poucas rotas, uma função comum que roda antes de cada rota pode resolver com menos trabalho.
 
+## Aprofunde: Nginx como proxy reverso e gateway
+
+**Proxy comum** fica entre a rede interna (clientes) e a internet: filtra, bloqueia, registra e guarda cache. **Proxy reverso** fica na frente dos **servidores**: só ele aparece para a internet, e os servidores internos recebem os pedidos por ele. O Nginx faz isso e também serve arquivos estáticos, guarda cache e balanceia.
+
+**Por que o Nginx aguenta tanta conexão?** Diferente do Apache clássico (um processo por requisição), ele tem **um processo mestre e vários workers assíncronos**, em geral um por núcleo de CPU.
+
+Um *gateway* simples em Nginx, com uma porta de entrada para três serviços:
+
+```nginx
+server {
+  listen 8080;
+  location /      { proxy_pass http://127.0.0.1:3000; }   # front-end
+  location /api/  { proxy_pass http://127.0.0.1:8000/; }  # back-end
+  location /auth/ { proxy_pass http://127.0.0.1:5000/; }  # autenticação
+}
+```
+
+**Armadilha da barra final.** `proxy_pass http://serv:8000/;` (com `/`) **remove** o prefixo da `location`; sem a barra, o prefixo é repassado ao serviço. Isso muda a URL que o back-end recebe, e arquivos do front-end (CSS, JS) deixam de carregar se o caminho base não foi ajustado.
+
+Depois de editar a configuração, rode `nginx -s reload`. Mexer em arquivos estáticos não exige reload. E repita a lição do balanceador: **se o Nginx cai, todos os serviços atrás dele ficam indisponíveis**, então ele precisa de redundância.
+
 ## Na entrevista
 
 Pergunte qual recurso precisa de proteção. Uma busca por nome e um relatório de um ano custam o mesmo? Eu começaria com limites separados. Se houver duas cópias do gateway, explicaria como manter a contagem por conta. Com baldes independentes, um cliente pode gastar fichas nos dois.

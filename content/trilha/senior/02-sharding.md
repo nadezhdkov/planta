@@ -67,6 +67,27 @@ Primeiro copie os dados daquele setor. Registre e aplique as vendas que chegaram
 
 Se um banco atende bem e suas consultas cruzam muitos grupos, evite essa complexidade por enquanto.
 
+## Aprofunde: a chave certa e a ordem do crescimento
+
+**Antes de fragmentar**, tente (nesta ordem): escalar na vertical, criar índices, otimizar consultas, usar cache e adicionar réplicas de leitura. Réplicas escalam a **leitura**, não a escrita. Sharding é a escalabilidade horizontal da **escrita** e do armazenamento: cada shard é um banco de verdade, com memória, CPU e disco próprios.
+
+**Três qualidades de uma boa chave:**
+
+1. **Afinidade de relacionamento.** A chave está nas tabelas que se relacionam (usuário, posts e comentários vão juntos para o mesmo shard), para as consultas mais comuns não cruzarem shards.
+2. **Alta cardinalidade.** Muitos valores diferentes. (Fragmentar por "país" cria poucos pedaços enormes.)
+3. **Distribuição uniforme e aleatória.** Fragmentar por **data de criação** gera um *hotspot*: o shard mais recente recebe quase todo o tráfego.
+
+**Hash com módulo.** Como as chaves podem não ser números, aplica-se uma função de hash determinística e usa-se `hash(chave) % número_de_shards`. Problema: **trocar o número de shards muda o resultado para quase todas as chaves**, e os dados precisam ser redistribuídos. Isso se resolve com **hash consistente**, em que adicionar um shard move só uma fração das chaves. Para criar IDs sem colisão entre shards, usa-se um gerador distribuído (como o Snowflake).
+
+**Problemas que o sharding traz:**
+
+- **Celebridade** (*hot key*): uma chave com muito mais tráfego que as outras (a conta do astro com 50 milhões de seguidores). Mesmo um bom hash manda tudo para um shard.
+- **Consultas entre shards**: o JOIN que juntava tudo vira várias consultas e a junção acontece na aplicação.
+- **Transações distribuídas**: uma operação que toca dois shards não tem `COMMIT` único. Usa-se o padrão **Saga** e aceita-se consistência eventual.
+- **Tabelas sem relação com a chave** (países, moedas): podem ser copiadas inteiras para todos os shards ou guardadas num shard global.
+
+**Sharding não conserta um monolito gigante.** Um sistema inteiro não se fragmenta por uma só chave. Primeiro separe em contextos (microsserviços com DDD, veja a lição de monólito) e só então fragmente o que realmente cresceu.
+
 ## Na entrevista
 
 Quem entrevista espera que você justifique a chave com uma consulta comum e com o pior pico do ano. Mostre como detectaria o desequilíbrio. Se a migração falhar depois da primeira venda no destino novo, explique por que restaurar a rota antiga sem transferir essa venda pode liberar o mesmo assento duas vezes.

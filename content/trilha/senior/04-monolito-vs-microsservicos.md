@@ -62,6 +62,18 @@ Agora o cálculo pode terminar e a resposta se perder. Como descobrir se a rota 
 
 Se duas partes precisam conversar dez vezes para montar uma tela e sempre mudam juntas, investigue a divisão. Talvez façam parte da mesma responsabilidade. Manter as duas juntas pode reduzir o tempo de resposta e o trabalho de operação.
 
+## Aprofunde: monolito modular e DDD
+
+Microsserviços viraram requisito de vaga, e isso criou a impressão de que resolvem tudo. Há três motivos para **não começar** por eles:
+
+1. **Complexidade desde o primeiro dia.** Comunicação entre serviços, pipelines de entrega, versionamento, monitoramento, rastreamento, mensageria, bancos separados e gente de operações. (Princípio YAGNI: você não vai precisar disso agora; valide a ideia primeiro.)
+2. **Eles não servem para software pequeno nem médio.** Fazem sentido para **escalar times**, dezenas ou centenas de pessoas trabalhando em paralelo.
+3. **Você ainda não conhece o domínio.** No começo, as regras de negócio estão sendo descobertas. Se as fronteiras estiverem erradas, cada correção atravessa serviços, contratos e bancos.
+
+**A alternativa: monolito modular.** Um único programa organizado em **módulos**, cada um com suas entidades, regras e testes (e, se possível, esquema próprio no banco). Cada módulo corresponde a um **contexto delimitado** (*bounded context*) do **Domain Driven Design**: uma área do negócio com seu próprio modelo e vocabulário (catálogo, pedidos, clientes). DDD não é pasta nem framework: é colocar o domínio do negócio no centro. Quando as fronteiras estiverem claras e houver necessidade real (um módulo precisa escalar sozinho, um time precisa de autonomia), você **extrai** o módulo para um serviço. É a ideia do *monolith first*, de Martin Fowler: quase toda história de sucesso com microsserviços começou como um monolito que cresceu.
+
+**Cuidado com o monólito distribuído:** serviços separados, mas tão acoplados que mudam e caem juntos. Tem todo o custo dos microsserviços sem nenhum benefício.
+
 ## Na entrevista
 
 Quem entrevista espera um plano de mudança que mantenha a loja aberta. Eu mediria o tempo de resposta no almoço e isolaria primeiro o cálculo atrás de uma função. Depois enviaria cópias dos mesmos dados ao serviço novo para comparar as rotas, sem despachar entregadores por ele.

@@ -68,6 +68,12 @@ Alguns bancos NoSQL também oferecem transações. Confira quais dados podem ent
 
 Se a loja ainda está descobrindo de quais relatórios precisa, eu começaria com um banco relacional. Evitaria manter cinco bancos só porque cada um combina com uma tela. Cada banco a mais precisa de monitoramento, cópias de segurança e gente que saiba restaurar os dados.
 
+## Aprofunde: o banco pelos atributos, não pelo rótulo
+
+"Relacional para dados com relação, NoSQL para o resto" é a resposta superficial. Pergunte antes: **o que o sistema precisa quando a rede falha** (consistência ou disponibilidade) e **quanta latência ele tolera** (veja CAP e PACELC, nível Sênior). Uma fintech escolhe consistência; uma rede social aceita consistência eventual para curtidas. Muitos sistemas grandes **combinam os dois**: um campo no SQL aponta para um item no NoSQL (a chave de um documento) ou para um arquivo no S3. E para começar, a regra é: **SQL por padrão**, e NoSQL quando você consegue justificar (latência muito baixa, esquema que muda, vazão enorme).
+
+Para dominar a parte SQL, veja a trilha **SQL**: modelagem, JOIN, índices e transações.
+
 ## Na entrevista
 
 Escreva duas consultas frequentes e uma regra que nunca pode ser quebrada. Mostre como você buscaria os dados e o que aconteceria com duas compras ao mesmo tempo. Depois discuta o custo de reservar capacidade para o pico.

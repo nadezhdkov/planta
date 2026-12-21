@@ -64,6 +64,23 @@ E quem liga as cópias? Com **auto scaling**, uma regra acompanha um sinal, como
 
 Se o pico dura dois segundos e a regra só verifica a carga a cada quinze, o socorro pode chegar tarde. Para uma promoção com hora marcada, vale deixar cópias prontas antes de abrir as vendas.
 
+## Aprofunde: a ordem em que o sistema cresce
+
+Não existe uma mudança única que leve a 1 milhão de usuários. Cada passo resolve **um** gargalo e cria o próximo:
+
+1. **Tudo num servidor** (API e banco juntos, DNS apontando para o IP). Os dois disputam CPU e memória, e a máquina é um ponto único de falha.
+2. **Banco em outro servidor.** Agora dá para dimensionar cada um.
+3. **Servidores de aplicação iguais atrás de um balanceador.** O IP público fica no balanceador e as máquinas, numa rede privada. Para isso funcionar, os servidores precisam ser **sem estado**: sessão de login não pode ficar presa a uma máquina (*sticky session* é o que se evita); mova a sessão para um armazenamento externo.
+4. **Banco com réplicas.** Um nó recebe as escritas e várias réplicas atendem as leituras (que costumam ser muito mais frequentes). Se o principal cair, uma réplica é promovida. O preço é a **consistência eventual**: um produto recém-cadastrado pode demorar a aparecer na leitura.
+5. **Cache** na frente do banco. O próprio cache pode cair, então ele também precisa de redundância.
+6. **CDN** para arquivos estáticos, tirando carga dos servidores.
+7. **Auto scaling**: o sistema cria e remove instâncias conforme o tráfego, dentro de um mínimo e de um máximo.
+8. **Fila e workers** para o trabalho pesado (gerar relatório, processar imagem): a requisição devolve uma confirmação e o worker termina depois.
+9. **Observabilidade e CI/CD**: logs, métricas, alertas e pipeline de entrega.
+10. **Outra região**, com roteamento por geolocalização, para sobreviver à queda de um data center. É o passo que mais acrescenta complexidade, por causa da replicação entre regiões.
+
+**SQL ou NoSQL no passo 1?** Comece com **SQL**. NoSQL entra quando você precisa de latência muito baixa, esquema flexível (logs, JSON que muda) ou vazão muito alta, e **precisa saber justificar** a escolha.
+
 ## Na entrevista
 
 Comece perguntando quanto tráfego chega no pico e quanto uma cópia aguenta. Faça a conta em voz alta. No exemplo da pizzaria, eu deixaria quatro cópias prontas se fosse preciso aguentar a perda de uma. Depois verificaria se o banco suporta as consultas das três que sobraram.

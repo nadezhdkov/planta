@@ -70,6 +70,24 @@ Palavras que você vai ouvir:
 - **Cache frio**: depois que o cache reinicia, ele está vazio e tudo vai para o banco de uma vez.
 - **Estouro de manada (thundering herd)**: quando um dado muito popular vence, milhares de pedidos vão ao banco ao mesmo tempo. É o cenário desta lição.
 
+## Aprofunde: o que vale (e o que não vale) colocar no cache
+
+O cache existe em **todos os níveis**: no processador (L1, L2 e L3, do menor e mais rápido ao maior e mais lento), na memória RAM, no navegador (resultados de DNS e arquivos do site), na CDN e no Redis. A regra é a mesma em todos: guardar uma cópia perto de quem usa, pagando com **duplicação** e com a obrigação de **atualizar** a cópia.
+
+Ordens de grandeza para comparar (são aproximadas): disco rígido ~10 ms, SSD ~100 µs, memória ~100 ns.
+
+**Três perguntas antes de cachear um dado:**
+
+1. Ele é **muito lido**? (categorias em destaque, sim; o perfil de um usuário que ninguém abre, não.)
+2. Ele **muda pouco**? (preço do catálogo, sim; estoque do último ingresso, não.)
+3. Ele **aguenta ficar velho** por um tempo? (contagem de curtidas, sim; **saldo bancário**, não: um Pix feito agora não apareceria até o TTL vencer.)
+
+Se alguma resposta for "não", o cache provavelmente não é a solução. Dá para ver o efeito: some um produto do banco e o cache continua entregando a versão antiga até o TTL expirar. Essa consistência eventual é o preço da velocidade.
+
+**Por que não colocar tudo no cache?** Custo (RAM é mais cara que disco), tamanho (um cache enorme fica mais lento de procurar e disputa memória com a própria aplicação) e volatilidade (a RAM perde tudo ao reiniciar). E o cache também pode cair: a aplicação precisa **continuar funcionando sem ele**, mesmo que mais devagar.
+
+**Como começar sem Redis?** Um mapa em memória dentro da aplicação (um objeto único, o *singleton*) já é um cache. Ele serve para aprender, mas cada instância tem o seu, e a invalidação fica por sua conta. Quando houver várias instâncias, passe para Redis ou Memcached, que são compartilhados.
+
 ## Na entrevista
 
 Não coloque cache "porque sim". Diga **o que** vai no cache, **por que** (muita leitura, pouca mudança), **qual TTL** e **o que acontece se o dado estiver velho**. Exemplo: "No encurtador, o código → URL quase nunca muda, então guardo no Redis com TTL de 24 h; 95% dos redirecionamentos nem chegam ao banco."

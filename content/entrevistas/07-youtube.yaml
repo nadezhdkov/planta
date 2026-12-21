@@ -1,0 +1,87 @@
+title: YouTube (vídeos sob demanda)
+nivel: senior
+resumo: Receber vídeos enormes, convertê-los em várias qualidades e entregar com poucos travamentos para milhões de pessoas.
+videos: blob-e-cdn
+enunciado: |
+  Projete uma plataforma de vídeo. Criadores enviam vídeos de até 256 GB. Milhões de pessoas assistem todos os dias,
+  em redes boas e ruins, e o vídeo precisa começar rápido e não travar. O sistema deve ficar no ar o tempo todo.
+passos:
+  - id: requisitos
+    titulo: Requisitos
+    pergunta: O que entra no escopo? Qual a qualidade esperada de streaming? O que não vamos fazer?
+    dicas:
+      - Deixe fora recomendações, comentários e anúncios.
+      - Pense em quem tem conexão ruim.
+    referencia: |
+      **Funcionais.** Enviar um vídeo e assistir a um vídeo.
+
+      **Não funcionais.** 1 milhão de uploads por dia, vídeos de até 256 GB, 100 milhões de usuários por dia
+      (cada um vê cerca de 5 vídeos), **baixa latência de reprodução mesmo com conexão ruim** e alta disponibilidade.
+  - id: estimativa
+    titulo: Estimativa
+    pergunta: Quantas visualizações por segundo? Quantos uploads por segundo? Quanto de armazenamento por dia, no pior caso e num caso razoável?
+    dicas:
+      - O pior caso é todo upload com o tamanho máximo. Calcule também com uma média de 500 MB.
+    referencia: |
+      - Visualizações: 100.000.000 × 5 = 500.000.000 por dia; 500.000.000 ÷ 86.400 ≈ **5.800 por segundo**.
+      - Uploads: 1.000.000 ÷ 86.400 ≈ **12 por segundo**.
+      - Pior caso: 1.000.000 × 256 GB = **256 PB por dia**. Com média de 500 MB: 500 TB por dia, e o vídeo
+        ainda vira várias versões (4K, 1080p, 720p, 240p), então o total pode dobrar ou mais.
+
+      A leitura (assistir) pesa muito mais que a escrita, mas o upload é o que tem o desafio técnico.
+  - id: api
+    titulo: API
+    pergunta: Como enviar um vídeo de 100 GB? E como assistir?
+    dicas:
+      - Pense em limite de payload, timeout e base64 (cerca de 33% maior).
+    referencia: |
+      Enviar o vídeo no corpo da requisição não funciona (limite `413`, timeouts `408` e `504`, base64 aumenta o tamanho
+      em cerca de 33% e o envio fica preso a uma conexão só). Use **upload em partes** com **URLs pré-assinadas**:
+
+      1. `POST /videos { "titulo": "...", "tamanho": 107374182400 }` → `201` com `id`, status `pending` e uma URL por parte (5 a 10 MB).
+      2. O cliente envia cada parte direto ao armazenamento de objetos.
+      3. O armazenamento avisa que terminou; uma função atualiza o banco com o status `completed` e dispara a conversão.
+      4. `GET /watch?v={id}` → o **manifesto** do vídeo (lista de resoluções e segmentos).
+  - id: dados
+    titulo: Dados
+    pergunta: O que vai para o armazenamento de objetos e o que vai para o banco? Qual banco e por quê?
+    dicas:
+      - Metadados são pequenos e muitos; os bytes do vídeo são poucos e enormes.
+      - Pense no acesso: sempre por id do vídeo.
+    referencia: |
+      **Armazenamento de objetos**: os bytes (original e versões convertidas) e os manifestos.
+
+      **Banco**: `videos(id, usuario_id, titulo, descricao, tags, status, manifesto_url, criado_em)`.
+      O acesso é quase sempre "pelo id do vídeo", e o volume é grande. Um banco que escala na horizontal
+      (Cassandra, DynamoDB ou o Bigtable que o YouTube de fato usa) combina bem. Um PostgreSQL com réplicas
+      de leitura também serve até um certo ponto, e a escolha deve ser justificada, não decorada.
+  - id: desenho
+    titulo: Desenho
+    pergunta: Desenhe do envio até a pessoa assistindo. Onde entra a conversão? Como o player escolhe a qualidade?
+    dicas:
+      - O vídeo original é grande demais para um celular em 3G.
+    referencia: |
+      **Envio** → armazenamento (partes) → evento de "upload concluído" → **transcodificação** (por exemplo,
+      com um serviço gerenciado como o MediaConvert) gera 4K, 1080p, 720p e 240p, cada uma em **segmentos de 2 a 6 segundos**,
+      e um **manifesto** (formato DASH, `.mpd`; HLS é a alternativa da Apple).
+
+      **Reprodução**: player lê o manifesto, mede a banda e **troca a resolução a cada segmento** (*streaming adaptativo*).
+      Uma **CDN** fica entre as pessoas e o armazenamento e guarda manifesto e segmentos, reduzindo latência e custo.
+  - id: tradeoffs
+    titulo: Trade-offs e falhas
+    pergunta: O que fica caro? E se a conversão falhar? E para uma audiência mundial?
+    dicas:
+      - Cada vídeo vira várias cópias. Todo vídeo precisa de todas as qualidades?
+    referencia: |
+      **Custo.** Armazenamento e saída de dados pela CDN são os maiores gastos. Vídeos pouco vistos podem ter
+      menos resoluções, ou ir para uma classe de armazenamento mais barata. A conversão é por demanda e pode
+      rodar em fila, sem pressa.
+
+      **Falha na conversão.** O status fica em `processing` e uma fila com reenvio tenta de novo; depois de N tentativas,
+      alerta e status `failed` para o criador reenviar. O envio das partes não precisa ser refeito.
+
+      **Escala global.** Replique a infraestrutura por região, com roteamento por geolocalização e CDN, aceitando que
+      os metadados replicados entre regiões ficam **eventualmente consistentes**.
+
+      **Disponibilidade.** Armazenamento, conversão e funções escalam sob demanda; mantenha mais de uma zona e um plano para a
+      queda de uma região.

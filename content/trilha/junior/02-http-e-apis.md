@@ -70,13 +70,28 @@ HTTP/1.1 201 Created
 
 ### REST, gRPC e outros
 
-**REST** é o estilo mais comum: URLs são substantivos (`/usuarios`, `/pedidos`) e o método é o verbo. Existem outros: **gRPC** (mais rápido, usado entre serviços internos), **GraphQL** (o cliente escolhe os campos) e **WebSocket** (conexão aberta, lição 7). Para começar, REST resolve quase tudo.
+**REST** é o estilo mais comum: URLs são substantivos (`/usuarios`, `/pedidos`) e o método é o verbo (como projetar uma API REST completa está no nível Pleno). Existem outros: **gRPC** (mais rápido, usado entre serviços internos; tem lição própria no nível Pleno), **GraphQL** (o cliente escolhe os campos) e **WebSocket** (conexão aberta, lição 7). Para começar, REST resolve quase tudo.
 
 ## Trade-offs
 
 - **Paginação**: nunca devolva "todos os pedidos". Use `GET /pedidos?limite=20&cursor=...`.
 - **Versão**: `/v1/pedidos` deixa você mudar a API sem quebrar apps antigos.
 - **Idempotência**: se o celular perder a conexão e mandar o mesmo POST duas vezes, o cliente pode ser cobrado duas vezes. APIs de pagamento aceitam uma **chave de idempotência** para reconhecer a repetição.
+
+## Aprofunde: REST ou GraphQL?
+
+Imagine uma tela que mostra a **foto e o nome** de todos os participantes de um evento. Em REST você tem duas saídas ruins: uma requisição por pessoa (muitas idas e voltas, o famoso **N+1**) ou um endpoint sob medida para essa tela (que cresce a cada tela nova). O **GraphQL** nasceu no Facebook para esse caso: o front-end envia **uma consulta** com os campos que quer e o servidor responde só com eles. Isso evita o **over-fetching** (dados demais) e o **under-fetching** (dados de menos, que obrigam a nova chamada).
+
+| | REST | GraphQL |
+|---|---|---|
+| Endpoints | Vários (`/users/123`) | Um só, quase sempre `POST` |
+| Quem escolhe os campos | O servidor | O cliente |
+| Cache | Fácil (é HTTP; o `GET` pode ser guardado) | Mais difícil (tudo é `POST` no mesmo endereço) |
+| Contrato | OpenAPI/Swagger, que pode ficar desatualizado | O *schema* é o contrato e a fonte de verdade |
+| Curva de aprendizado | Baixa, ecossistema enorme | Maior; menos gente experiente |
+| Custo para começar | Baixo | Alto |
+
+**Como escolher?** Para CRUD, MVP e times pequenos, REST costuma ser a escolha certa. O GraphQL compensa quando há **muitas telas**, **dados muito aninhados** (usuário → amigos → posts → comentários) ou **vários times** que precisam trabalhar sem esperar um pelo outro: o *schema* funciona como uma membrana entre front-end e back-end. A pergunta de entrevista não é "qual é melhor", e sim **"qual problema eu tenho?"**. Copiar a Netflix ou o Facebook sem ter o mesmo problema é só moda.
 
 ## Na entrevista
 

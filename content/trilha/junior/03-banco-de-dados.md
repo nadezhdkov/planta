@@ -52,6 +52,8 @@ FROM pedidos JOIN usuarios ON usuarios.id = pedidos.usuario_id
 WHERE usuarios.id = 1;
 ```
 
+> **Quer aprender SQL de verdade?** Faça a trilha **SQL** (nove lições, da primeira consulta a índices e transações) em paralelo com esta lição. Ela usa uma loja de exemplo que você roda no seu computador.
+
 ### Três ideias que você precisa ter
 
 1. **Índice**: estrutura extra que deixa a busca por uma coluna rápida. Custa espaço e deixa a escrita um pouco mais lenta, então você cria nas colunas que **busca muito**.

@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { BookOpen, Cloud, FlaskConical, MessagesSquare, NotebookPen, PenTool, Workflow } from 'lucide-vue-next'
+import { BookOpen, Cloud, Database, FlaskConical, MessagesSquare, NotebookPen, PenTool, Workflow } from 'lucide-vue-next'
 const links = [
   { to: '/', label: 'Trilha', icon: BookOpen },
   { to: '/simulador', label: 'Simulador', icon: Workflow },
+  { to: '/sql', label: 'Playground SQL', icon: Database },
   { to: '/nuvem', label: 'Nuvem', icon: Cloud },
   { to: '/entrevistas', label: 'Entrevistas', icon: MessagesSquare },
   { to: '/desenhar', label: 'Desenhar', icon: PenTool },

@@ -1,0 +1,146 @@
+# Exercícios do treino de SQL. A resposta da pessoa é comparada com o resultado da "solucao" (o nome das colunas não conta).
+# ordenado: true -> a ordem das linhas também precisa bater.
+- id: recife
+  licao: 01-tabelas-e-select
+  titulo: Clientes de Recife
+  enunciado: Liste o nome dos clientes que moram em Recife, em ordem alfabética.
+  dica: WHERE filtra as linhas e ORDER BY ordena.
+  ordenado: true
+  solucao: SELECT nome FROM clientes WHERE cidade = 'Recife' ORDER BY nome
+- id: eletronicos-baratos
+  licao: 01-tabelas-e-select
+  titulo: Eletrônicos até R$ 100
+  enunciado: Mostre nome e preço dos eletrônicos que custam menos de 100, do mais caro para o mais barato.
+  dica: Combine duas condições com AND e use ORDER BY preco DESC.
+  ordenado: true
+  solucao: SELECT nome, preco FROM produtos WHERE categoria = 'eletronicos' AND preco < 100 ORDER BY preco DESC
+- id: cancelados-pendentes
+  licao: 01-tabelas-e-select
+  titulo: Pedidos cancelados ou pendentes
+  enunciado: Liste o id e o status dos pedidos cancelados ou pendentes.
+  dica: IN ('a', 'b') é mais curto que dois OR.
+  solucao: SELECT id, status FROM pedidos WHERE status IN ('cancelado', 'pendente')
+- id: mais-barato
+  licao: 01-tabelas-e-select
+  titulo: O produto mais barato
+  enunciado: Mostre o nome do produto mais barato.
+  dica: ORDER BY preco e LIMIT 1.
+  solucao: SELECT nome FROM produtos ORDER BY preco LIMIT 1
+- id: cidades
+  licao: 01-tabelas-e-select
+  titulo: Cidades diferentes
+  enunciado: Quantas cidades diferentes têm clientes? Devolva um único número.
+  dica: COUNT(DISTINCT coluna).
+  solucao: SELECT COUNT(DISTINCT cidade) FROM clientes
+- id: por-status
+  licao: 02-agregacao-e-group-by
+  titulo: Pedidos por status
+  enunciado: Para cada status, mostre o status e quantos pedidos há.
+  dica: GROUP BY status.
+  solucao: SELECT status, COUNT(*) FROM pedidos GROUP BY status
+- id: dois-pagos
+  licao: 02-agregacao-e-group-by
+  titulo: Clientes com 2 ou mais pedidos pagos
+  enunciado: Mostre o cliente_id de quem tem 2 ou mais pedidos pagos.
+  dica: Filtre as linhas com WHERE, agrupe e filtre os grupos com HAVING.
+  solucao: SELECT cliente_id FROM pedidos WHERE status = 'pago' GROUP BY cliente_id HAVING COUNT(*) >= 2
+- id: media-categoria
+  licao: 02-agregacao-e-group-by
+  titulo: Média de preço por categoria
+  enunciado: Mostre a categoria e o preço médio, só das categorias com média acima de 50.
+  dica: HAVING AVG(preco) > 50.
+  solucao: SELECT categoria, AVG(preco) FROM produtos GROUP BY categoria HAVING AVG(preco) > 50
+- id: total-pedido
+  licao: 02-agregacao-e-group-by
+  titulo: Total de cada pedido
+  enunciado: Para cada pedido (pedido_id), mostre o total (quantidade x preco_unit somados), ordenado por pedido_id.
+  dica: SUM(quantidade * preco_unit) agrupado por pedido_id, na tabela itens.
+  ordenado: true
+  solucao: SELECT pedido_id, SUM(quantidade * preco_unit) FROM itens GROUP BY pedido_id ORDER BY pedido_id
+- id: pagos-com-nome
+  licao: 03-joins
+  titulo: Pedidos pagos com o nome do cliente
+  enunciado: Mostre o nome do cliente e a data (criado_em) de cada pedido pago.
+  dica: JOIN pedidos com clientes por p.cliente_id = c.id.
+  solucao: SELECT c.nome, p.criado_em FROM pedidos p JOIN clientes c ON c.id = p.cliente_id WHERE p.status = 'pago'
+- id: produtos-caio
+  licao: 03-joins
+  titulo: O que o Caio comprou
+  enunciado: Liste, sem repetir, o nome dos produtos que o Caio comprou.
+  dica: Junte clientes, pedidos, itens e produtos.
+  solucao: SELECT DISTINCT pr.nome FROM clientes c JOIN pedidos p ON p.cliente_id = c.id JOIN itens i ON i.pedido_id = p.id JOIN produtos pr ON pr.id = i.produto_id WHERE c.nome = 'Caio'
+- id: sem-pedidos
+  licao: 03-joins
+  titulo: Clientes sem pedidos
+  enunciado: Mostre o nome dos clientes que nunca fizeram um pedido.
+  dica: LEFT JOIN e WHERE p.id IS NULL, ou NOT EXISTS.
+  solucao: SELECT c.nome FROM clientes c LEFT JOIN pedidos p ON p.cliente_id = c.id WHERE p.id IS NULL
+- id: nunca-vendidos
+  licao: 03-joins
+  titulo: Produtos nunca vendidos
+  enunciado: Mostre o nome dos produtos que não aparecem em nenhum item de pedido.
+  dica: LEFT JOIN de produtos com itens e filtre o lado NULL.
+  solucao: SELECT p.nome FROM produtos p LEFT JOIN itens i ON i.produto_id = p.id WHERE i.pedido_id IS NULL
+- id: gasto-cliente
+  licao: 03-joins
+  titulo: Quanto cada cliente gastou
+  enunciado: Mostre o nome e o total gasto em pedidos pagos, do maior para o menor.
+  dica: Três JOINs, WHERE status = 'pago', GROUP BY cliente.
+  ordenado: true
+  solucao: SELECT c.nome, SUM(i.quantidade * i.preco_unit) AS gasto FROM clientes c JOIN pedidos p ON p.cliente_id = c.id JOIN itens i ON i.pedido_id = p.id WHERE p.status = 'pago' GROUP BY c.id, c.nome ORDER BY gasto DESC
+- id: receita-categoria
+  licao: 03-joins
+  titulo: Receita por categoria
+  enunciado: Mostre a categoria e a receita (quantidade x preco_unit) só de pedidos pagos.
+  dica: itens + produtos + pedidos, agrupando por categoria.
+  solucao: SELECT pr.categoria, SUM(i.quantidade * i.preco_unit) FROM itens i JOIN produtos pr ON pr.id = i.produto_id JOIN pedidos pe ON pe.id = i.pedido_id WHERE pe.status = 'pago' GROUP BY pr.categoria
+- id: acima-media
+  licao: 06-subconsultas-cte-e-janelas
+  titulo: Produtos acima da média
+  enunciado: Mostre o nome dos produtos mais caros que o preço médio de todos os produtos.
+  dica: WHERE preco > (SELECT AVG(preco) FROM produtos).
+  solucao: SELECT nome FROM produtos WHERE preco > (SELECT AVG(preco) FROM produtos)
+- id: pedido-recente
+  licao: 06-subconsultas-cte-e-janelas
+  titulo: Pedido mais recente de cada cliente
+  enunciado: Mostre o id do pedido mais recente de cada cliente.
+  dica: ROW_NUMBER() OVER (PARTITION BY cliente_id ORDER BY criado_em DESC) dentro de um WITH, e filtre rn = 1.
+  solucao: WITH r AS (SELECT id, ROW_NUMBER() OVER (PARTITION BY cliente_id ORDER BY criado_em DESC) AS rn FROM pedidos) SELECT id FROM r WHERE rn = 1
+- id: top2-categoria
+  licao: 06-subconsultas-cte-e-janelas
+  titulo: Os 2 mais caros de cada categoria
+  enunciado: Mostre categoria e nome dos 2 produtos mais caros de cada categoria.
+  dica: ROW_NUMBER particionado por categoria e rn <= 2.
+  solucao: SELECT categoria, nome FROM (SELECT categoria, nome, ROW_NUMBER() OVER (PARTITION BY categoria ORDER BY preco DESC) AS rn FROM produtos) t WHERE rn <= 2
+- id: acumulado
+  licao: 06-subconsultas-cte-e-janelas
+  titulo: Vendas acumuladas
+  enunciado: Para cada pedido (pedido_id), mostre o total e o acumulado (soma dos totais até ele), ordenado por pedido_id.
+  dica: Um WITH com o total por pedido e SUM(total) OVER (ORDER BY pedido_id).
+  ordenado: true
+  solucao: WITH t AS (SELECT pedido_id, SUM(quantidade * preco_unit) AS total FROM itens GROUP BY pedido_id) SELECT pedido_id, total, SUM(total) OVER (ORDER BY pedido_id) FROM t ORDER BY pedido_id
+- id: top3-clientes
+  licao: 09-exercicios-de-entrevista
+  titulo: Os 3 que mais gastaram
+  enunciado: Mostre o nome e o gasto dos 3 clientes que mais gastaram em pedidos pagos.
+  dica: Parecido com o exercício de gasto por cliente, com LIMIT 3.
+  ordenado: true
+  solucao: SELECT c.nome, SUM(i.quantidade * i.preco_unit) AS gasto FROM clientes c JOIN pedidos p ON p.cliente_id = c.id JOIN itens i ON i.pedido_id = p.id WHERE p.status = 'pago' GROUP BY c.id, c.nome ORDER BY gasto DESC LIMIT 3
+- id: ticket-medio
+  licao: 09-exercicios-de-entrevista
+  titulo: Ticket médio
+  enunciado: Qual a média do total por pedido, considerando só pedidos pagos? Um único número.
+  dica: Calcule o total por pedido em uma subconsulta e tire a média.
+  solucao: SELECT AVG(total) FROM (SELECT SUM(i.quantidade * i.preco_unit) AS total FROM itens i JOIN pedidos p ON p.id = i.pedido_id WHERE p.status = 'pago' GROUP BY i.pedido_id) t
+- id: duas-categorias
+  licao: 09-exercicios-de-entrevista
+  titulo: Papelaria e eletrônicos
+  enunciado: Mostre o nome dos clientes que compraram produtos de papelaria e também de eletrônicos (em qualquer pedido).
+  dica: GROUP BY cliente com HAVING contando as duas categorias, ou dois EXISTS.
+  solucao: SELECT c.nome FROM clientes c JOIN pedidos p ON p.cliente_id = c.id JOIN itens i ON i.pedido_id = p.id JOIN produtos pr ON pr.id = i.produto_id GROUP BY c.id, c.nome HAVING SUM(pr.categoria = 'papelaria') > 0 AND SUM(pr.categoria = 'eletronicos') > 0
+- id: acima-media-pedido
+  licao: 09-exercicios-de-entrevista
+  titulo: Pedidos acima da média
+  enunciado: Mostre o id dos pedidos cujo total é maior que a média dos totais de todos os pedidos.
+  dica: WITH t AS (total por pedido) e compare com (SELECT AVG(total) FROM t).
+  solucao: WITH t AS (SELECT pedido_id, SUM(quantidade * preco_unit) AS total FROM itens GROUP BY pedido_id) SELECT pedido_id FROM t WHERE total > (SELECT AVG(total) FROM t)

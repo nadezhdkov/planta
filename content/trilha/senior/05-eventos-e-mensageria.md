@@ -70,6 +70,20 @@ Para tornar a operação **idempotente**, repetir a mesma mensagem precisa produ
 
 Uma fila ajuda a absorver picos curtos. Se chegam 400 tarefas por segundo e saem 300 o dia todo, a fila cresce 100 tarefas por segundo até encher. E se a tela precisa saber agora se o pagamento passou, confirmar que uma mensagem entrou na fila ainda deixa a pergunta em aberto.
 
+## Aprofunde: por que trocar chamadas HTTP por eventos
+
+Num marketplace, o serviço de **pedidos** chama, em sequência e por HTTP, estoque, notificação, nota fiscal e expedição. Os problemas aparecem rápido:
+
+- **Latência somada.** 380 ms do estoque + 420 ms da notificação + 2,5 s da nota fiscal (que fala com a prefeitura) são **3,5 segundos** de espera para a pessoa.
+- **Efeito cascata.** Se a nota fiscal cai, o pedido dá timeout e a falha sobe para quem depende dele.
+- **Desfazer é difícil.** Se o quarto passo falha, os três primeiros precisam ser revertidos (padrão **Saga**, com código manual).
+- **Black Friday.** Cada pedido gera outras chamadas (100 mil viram 500 mil) e escalar tudo junto só adia o problema. O auto scaling reage tarde: quando as máquinas sobem, as requisições já se perderam.
+- **Acoplamento.** Mudar um endpoint quebra os vizinhos: um **monólito distribuído**.
+
+**Na arquitetura orientada a eventos**, o pedido publica o fato "**pedido criado**" num broker (RabbitMQ, Kafka, EventBridge) e responde. Estoque, notificação e nota fiscal **reagem** cada um no seu ritmo. A expedição não reage ao pedido criado, e sim a "**nota fiscal emitida**", porque a regra de negócio exige nota antes do envio. O broker **absorve o pico** e você escala só os consumidores que estão acumulando mensagens. Um serviço novo (recomendações, por exemplo) entra apenas escutando um evento que já existe.
+
+**Nomeie eventos no passado** (`PedidoCriado`, `NotaFiscalEmitida`), porque são fatos. Modele-os com DDD (veja a lição de monólito) e *Event Storming*. Eventos não servem a sistemas pequenos nem a times sem maturidade: sem domínio bem conhecido, você cria um labirinto de mensagens. E chamadas HTTP pontuais (como webhooks) continuam existindo; o **núcleo** é que passa a ser orientado a eventos.
+
 ## Na entrevista
 
 Mostre onde o consumidor confirma a mensagem. Quem entrevista pode perguntar sobre uma mensagem inválida que falha sempre. Depois de algumas tentativas, separe essa mensagem para análise e avise o time. Acompanhe a idade da mensagem mais antiga. Uma fila pequena também pode esconder um pedido parado há horas.

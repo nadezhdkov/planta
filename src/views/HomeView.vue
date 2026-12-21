@@ -17,7 +17,7 @@ const steps = [
     <section class="hero">
       <h1>Aprenda System Design do zero, testando.</h1>
       <p class="muted lead">
-        Uma trilha em três níveis, baseada no que se espera de júnior, pleno e sênior. Cada assunto responde três
+        Uma trilha em três níveis, baseada no que se espera de júnior, pleno e sênior, mais uma trilha de SQL para fazer em paralelo. Cada assunto responde três
         perguntas: <b>o que é</b>, <b>por que existe</b> e <b>quando não usar</b>. Depois você mexe num simulador e vê acontecer.
       </p>
       <ol class="steps">
@@ -53,7 +53,7 @@ const steps = [
     </section>
 
     <section class="more">
-      <RouterLink to="/entrevistas" class="panel card"><MessagesSquare :size="22" /><b>Entrevistas guiadas</b><span class="muted small">Encurtador de URL, xadrez online e outros, passo a passo.</span></RouterLink>
+      <RouterLink to="/entrevistas" class="panel card"><MessagesSquare :size="22" /><b>Entrevistas guiadas</b><span class="muted small">Encurtador de URL, Google Drive, YouTube, bilheteria e outros, passo a passo.</span></RouterLink>
       <RouterLink to="/laboratorios" class="panel card"><FlaskConical :size="22" /><b>Laboratórios de nuvem</b><span class="muted small">S3, filas e funções de verdade, de graça, rodando no seu PC.</span></RouterLink>
     </section>
   </main>

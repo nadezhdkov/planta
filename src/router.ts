@@ -7,6 +7,7 @@ export const router = createRouter({
     { path: '/', component: () => import('./views/HomeView.vue') },
     { path: '/licao/:level/:slug', component: () => import('./views/LessonView.vue'), props: true },
     { path: '/simulador/:id?', component: () => import('./views/SimulatorView.vue'), props: true },
+    { path: '/sql/:id?', component: () => import('./views/SqlView.vue'), props: true },
     { path: '/nuvem', component: () => import('./views/CloudView.vue') },
     { path: '/desenhar', component: () => import('./views/DrawView.vue') },
     { path: '/caderno', component: () => import('./views/NotebookView.vue') },

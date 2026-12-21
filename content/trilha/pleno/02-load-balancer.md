@@ -64,6 +64,27 @@ Em HTTPS, o conteúdo viaja protegido. Para ler o caminho, o balanceador precisa
 
 E se o login só existir na memória da API 1? Uma **sessão fixa** (sticky session) tenta mandar a pessoa sempre para a mesma cópia, por exemplo usando um cookie. Isso ajuda a manter um app antigo funcionando. Só que alguns servidores podem ficar bem mais ocupados. Se a API 1 cair, a sessão pode sumir. Se puder compartilhar as sessões, fica mais fácil distribuir a carga.
 
+## Aprofunde: camadas, tipos e algoritmos
+
+**Onde ele fica.** Balanceadores existem em hardware (F5, Citrix NetScaler), em software (Nginx, HAProxy, Traefik) e como serviço de nuvem (AWS ALB e NLB, Google Cloud Load Balancer, Azure Load Balancer e Application Gateway).
+
+**Camada 4 ou camada 7?** A pergunta aparece em entrevista. A camada define o que o balanceador **enxerga**:
+
+- **Camada 4** (transporte, TCP/UDP) olha só IP e porta. É como um entregador que leva a carta sem abrir. É rápido e indicado para WebSocket em grande volume, jogos e UDP (videochamada).
+- **Camada 7** (aplicação, HTTP) abre a carta. Roteia por URL, lê cookies e cabeçalhos, valida token e aplica limite de requisições. Cobre cerca de 90% dos casos de aplicações web, APIs REST e microsserviços.
+
+**Algoritmos mais comuns:**
+
+| Algoritmo | Como decide | Bom para |
+|---|---|---|
+| **Round robin** | Um de cada vez, em círculo | Servidores iguais e requisições parecidas (é o padrão) |
+| **Weighted round robin** | Em círculo, com pesos | Máquinas de tamanhos diferentes |
+| **Least connections** | Quem tem menos conexões ativas | Requisições de duração muito diferente |
+| **Least time** | Quem responde mais rápido | Latência variável (no Nginx, exige a versão paga) |
+| **Sticky** (por cookie ou IP hash) | Sempre o mesmo servidor para a mesma pessoa | Aplicações antigas com sessão no servidor |
+
+Em Nginx, um bloco `upstream` lista os servidores e o `proxy_pass` aponta para o grupo. Lembre que **o balanceador também é um ponto único de falha**: em produção há mais de um, com um endereço compartilhado.
+
 ## Na entrevista
 
 Faça a conta para o dia da falha. Com 1.500 pedidos por segundo e capacidade de 1.000 por máquina, duas dão conta em condições normais. Com três, você pode perder uma e continuar atendendo. Essa folga de uma máquina é chamada de **N+1**.

@@ -93,6 +93,19 @@ O código tem 6 a 7 caracteres de `[a-zA-Z0-9]`: 62⁷ ≈ 3,5 trilhões de comb
 | Fingir que conhece algo | "Não usei na prática, mas pelo que entendo funciona assim…" é uma resposta honesta e boa |
 | Não falar de nenhum trade-off | Para cada escolha, diga o que ganhou e o que perdeu |
 
+## Aprofunde: o que quem entrevista realmente avalia
+
+Entrevistas de big tech seguem um padrão que outras empresas copiam: conversa com RH, etapa técnica, **system design** e uma conversa final de fit. Na etapa de design, a ordem típica do que é avaliado é:
+
+1. **Entender o problema.** Faça perguntas sobre público, login, métricas e o que fica de fora. Entrar com requisitos errados dá um desenho errado, de forma bem eficiente ("garbage in, garbage out").
+2. **Requisitos funcionais e não funcionais** (latência, disponibilidade, por quanto tempo guardar, volume).
+3. **Estimativas** (cálculo de guardanapo). Não precisam ser exatas, precisam ser **razoáveis**: requisições por segundo, volume de dados, banda.
+4. **API** e **esquema do banco** (aqui entra a lição de SQL).
+5. **Arquitetura de alto nível** com as peças conhecidas: cliente, balanceador, gateway, banco, cache, CDN, fila, workers e armazenamento de objetos.
+6. **Trade-offs sob pressão.** "E se o banco cair?" "E se o tráfego dobrar?" Não existe solução perfeita, só a mais adequada ao problema.
+
+O que importa mais do que as caixinhas é **mostrar que entendeu o problema e pensar em voz alta**. Também vale separar **consistência** de **corretude**: uma transferência bancária precisa estar sempre certa; a contagem de curtidas de um vídeo pode demorar um pouco para convergir. Um projeto pessoal que roda numa máquina não é a resposta que se espera: a entrevista pede pensamento de escala. E código quase não importa: o foco é arquitetura, infraestrutura e fluxo de dados.
+
 ## Na entrevista
 
 Isto **é** a entrevista. Treine o roteiro até ele sair automático. Um júnior que segue os 6 passos com calma já se destaca.

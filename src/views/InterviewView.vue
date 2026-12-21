@@ -30,7 +30,7 @@ function clock() {
 }
 onBeforeUnmount(() => clearInterval(timer))
 const mmss = computed(() => `${String(Math.floor(seconds.value / 60)).padStart(2, '0')}:${String(seconds.value % 60).padStart(2, '0')}`)
-const levelName: Record<string, string> = { junior: 'Júnior', pleno: 'Pleno', senior: 'Sênior' }
+const levelName: Record<string, string> = { junior: 'Júnior', pleno: 'Pleno', senior: 'Sênior', sql: 'SQL' }
 </script>
 
 <template>

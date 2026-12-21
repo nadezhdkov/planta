@@ -63,6 +63,24 @@ Se duas pessoas editarem o mesmo comentário em lados diferentes, também será 
 
 E quando a rede funciona? A sigla **PACELC** lembra uma segunda pergunta. Havendo partição (P), existe a escolha entre disponibilidade (A) e consistência (C). Caso contrário (E, de *else*), vale comparar latência (L) e consistência (C). Consultar uma cópia próxima pode ser mais rápido. Confirmar uma mudança com uma máquina distante pode exigir outra viagem pela rede.
 
+## Aprofunde: PACELC e consistência ajustável
+
+"Dados relacionais vão para Postgres e os não relacionais para Mongo" é a resposta superficial. A escolha do banco deve partir **do que o sistema precisa**: o que acontece com o dado quando a rede falha e quanto de latência você tolera.
+
+**CAP, de novo.** Numa rede entre máquinas, a **partição** (dois nós vivos que não se enxergam) vai acontecer. Quando acontece, você escolhe: **consistência** (recusar a resposta até ter certeza) ou **disponibilidade** (responder com o que tem, talvez velho).
+
+**PACELC** completa a história (Daniel Abadi, 2012): *se há Partição, escolha entre Disponibilidade e Consistência; senão (Else), escolha entre Latência e Consistência.* Mesmo com a rede boa, ter certeza de que todas as cópias estão iguais custa tempo. É por isso que bancos têm modos "rápido" e "seguro".
+
+**Exemplo: Cassandra e o quórum.** Cada dado é copiado em `RF` nós (fator de replicação). Em cada operação você escolhe o nível:
+
+| Nível | Quantos nós respondem | Efeito |
+|---|---|---|
+| `ONE` | 1 | Mais rápido e disponível, pode ler dado velho |
+| `QUORUM` | maioria: `RF / 2 + 1` (com RF 3, são 2) | Equilíbrio: leitura e escrita em quórum **se cruzam** e garantem o dado mais recente |
+| `ALL` | todos | Mais consistente e mais lento; basta um nó fora para a operação falhar |
+
+**Comparando:** o Cassandra privilegia disponibilidade e latência e deixa a consistência **ajustável por operação**. O MongoDB privilegia consistência e oferece transações ACID. O PostgreSQL foi pensado para **um nó**: replicar e fragmentar à mão dá muito trabalho (existem bancos relacionais distribuídos, como o CockroachDB e o Spanner, a um custo maior). Uma fintech escolhe consistência; uma rede social escolhe disponibilidade e baixa latência para curtidas e comentários.
+
 ## Na entrevista
 
 Evite escolher duas letras para o sistema inteiro. Quem entrevista quer ouvir qual promessa o app faz para cada operação. Mostre a ordem da venda e da consulta. Explique qual lado ainda pode vender, o que o outro mostra na tela e como conferir os registros quando o contato voltar.

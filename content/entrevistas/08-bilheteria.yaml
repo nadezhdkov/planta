@@ -1,0 +1,99 @@
+title: Bilheteria de shows (Ticketmaster)
+nivel: senior
+resumo: Vender ingressos sem vender o mesmo lugar duas vezes, com milhões de pessoas ao mesmo tempo e bots tentando furar a fila.
+videos: bilheteria
+enunciado: |
+  Projete uma plataforma de venda de ingressos. Quando abre a venda de um show muito esperado, 10 milhões de pessoas entram
+  ao mesmo tempo para ver o mapa de assentos. Cada assento só pode ser vendido uma vez, quem escolheu um assento
+  precisa de alguns minutos para pagar e programas automáticos (bots) tentam comprar tudo para revender.
+passos:
+  - id: requisitos
+    titulo: Requisitos
+    pergunta: O que a pessoa faz? O que nunca pode acontecer? Quais são os números do pior momento?
+    dicas:
+      - Pense em venda dupla e em quem desiste do pagamento.
+      - A busca precisa tolerar erro de digitação.
+    referencia: |
+      **Funcionais.** Ver eventos, **buscar** eventos e **comprar** ingressos.
+
+      **Não funcionais.** Até 10 milhões de pessoas simultâneas em grandes eventos, leitura muito maior que escrita
+      (cerca de 100 para 1), busca abaixo de 500 ms e com tolerância a erros de digitação, **consistência forte na
+      compra** (nunca vender duas vezes o mesmo ingresso), bloqueio de bots e alta disponibilidade.
+  - id: estimativa
+    titulo: Estimativa
+    pergunta: Quantas leituras por segundo no pico? Quantas vendas por segundo? O que isso diz sobre o banco?
+    dicas:
+      - As escritas são limitadas pelo número de ingressos, não pelo número de pessoas.
+      - Suponha um estádio de 60 mil lugares vendidos em 10 minutos.
+    referencia: |
+      - Se 10.000.000 de pessoas atualizam o mapa a cada 10 segundos, são **1.000.000 de leituras por segundo**.
+        Isso só se sustenta com **cache** e com uma **fila de espera** que limita quem entra.
+      - 60.000 ingressos em 600 s = **100 vendas por segundo**. Poucas escritas, que precisam ser corretas.
+
+      Em outras palavras: a escrita cabe num PostgreSQL; o problema é **proteger o banco da multidão**.
+  - id: api
+    titulo: API
+    pergunta: Quais endpoints? O que acontece entre escolher o assento e pagar? Como saber que o pagamento deu certo?
+    dicas:
+      - Pagamento é feito por um terceiro e demora.
+    referencia: |
+      - `GET /eventos?q=coldplay` → `200` com a lista (vem do índice de busca).
+      - `GET /eventos/81/assentos` → `200` com o mapa e o estado de cada assento (livre, reservado, vendido).
+      - `POST /eventos/81/reservas { "assento": "B12" }` → `201 { "id": 5, "expira_em": ... }` ou `409` se já está reservado.
+      - `POST /reservas/5/pagamento` → inicia o pagamento.
+      - O provedor de pagamento chama o seu **webhook** (`POST /webhooks/pagamento`) quando o pagamento é aprovado; só então o ingresso vira vendido.
+  - id: dados
+    titulo: Dados
+    pergunta: Quais entidades? Qual banco? Como buscar texto? Onde guardar a reserva que expira?
+    dicas:
+      - Uma reserva que fica gravada para sempre trava o assento se a pessoa desistir.
+      - LIKE '%termo%' lê a tabela inteira.
+    referencia: |
+      **Banco relacional** (PostgreSQL), pela relação entre os dados e pelas garantias ACID:
+
+      ```
+      eventos(id PK, nome, local_id FK, data)
+      locais(id PK, nome, mapa_assentos)
+      ingressos(id PK, evento_id FK, assento, status, UNIQUE (evento_id, assento))
+      compras(id PK, usuario_id FK, ingresso_id FK, status, criado_em)
+      ```
+
+      A `UNIQUE (evento_id, assento)` e um `UPDATE ... WHERE status = 'livre'` impedem a venda dupla.
+
+      **Busca**: `LIKE '%termo%'` varre a tabela inteira. Use **full text search** com **índice invertido**
+      (Elasticsearch), sincronizado com o PostgreSQL por **CDC** (Debezium lê o log do banco e envia ao Kafka;
+      um consumidor atualiza o índice). Veja também a lição de Outbox.
+
+      **Reserva temporária**: no **Redis**, com **TTL de 7 minutos**. Ao expirar, o assento volta a ficar disponível
+      sozinho. Ao carregar o mapa, o serviço cruza os dados do banco com os do Redis.
+  - id: desenho
+    titulo: Desenho
+    pergunta: Desenhe a entrada da multidão, a busca, a reserva e a confirmação do pagamento.
+    dicas:
+      - Quem protege os serviços da multidão antes de ela chegar neles?
+    referencia: |
+      **Entrada**: usuários → **fila de espera virtual** (deixa entrar um lote por vez, em ordem aleatória, e dificulta bots; pode ser um serviço de borda como o da Cloudflare) → API Gateway
+      (roteamento, autenticação e limite de requisições) → microsserviços.
+
+      **Leitura**: serviço de eventos → **cache** (Redis) → banco. **Busca**: serviço de busca → Elasticsearch.
+
+      **Compra**: serviço de reservas → Redis (reserva com TTL) → pagamento externo → **webhook** →
+      serviço de compras muda o ingresso para `vendido` no PostgreSQL, na mesma transação que registra a compra.
+
+      **Disponibilidade**: balanceador, várias réplicas de cada serviço, Redis com Sentinel (ou cluster), réplica de leitura do PostgreSQL e Elasticsearch gerenciado.
+  - id: tradeoffs
+    titulo: Trade-offs e falhas
+    pergunta: E se o pagamento aprovar depois de a reserva expirar? E se o Redis cair? Por que a fila de espera é aleatória?
+    dicas:
+      - Duas pessoas podem acabar com a mesma reserva?
+    referencia: |
+      **Pagamento depois do prazo.** Ao receber o webhook, tente mudar o ingresso para `vendido` **apenas se a reserva ainda é daquela pessoa**
+      (`UPDATE ... WHERE reserva_id = ? AND status = 'reservado'`). Se não for, estorne automaticamente e avise.
+
+      **Redis fora do ar.** A reserva some. A `UNIQUE` e o `UPDATE` condicional no PostgreSQL ainda impedem a venda dupla; a pessoa
+      perderia a reserva e teria de escolher de novo. Por isso o Redis tem Sentinel, e a confirmação final **é sempre feita no banco**.
+
+      **Ordem aleatória na fila.** Se a ordem fosse de chegada, quem tem a conexão mais rápida (ou um bot) sempre ganharia. Sortear a vez entre
+      quem chegou na janela é mais justo e dificulta o uso de bots.
+
+      **Consistência x disponibilidade.** Para compra, escolha consistência. Para a busca e o mapa, aceite dados um pouco velhos (consistência eventual).

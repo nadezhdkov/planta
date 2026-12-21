@@ -2,12 +2,13 @@ import { Marked } from 'marked'
 import { splitFrontmatter } from './frontmatter'
 import videosJson from '../../content/videos.json'
 
-export type Level = 'junior' | 'pleno' | 'senior'
+export type Level = 'junior' | 'pleno' | 'senior' | 'sql'
 
 export const LEVELS: { id: Level; title: string; tagline: string }[] = [
   { id: 'junior', title: 'Júnior', tagline: 'As peças básicas: cliente, servidor, API, banco, cache, fila. Resolver o problema e explicar com clareza.' },
   { id: 'pleno', title: 'Pleno', tagline: 'Por que escolher cada peça: escala, load balancer, SQL x NoSQL, CDN, estimativas, falhas, serverless.' },
   { id: 'senior', title: 'Sênior', tagline: 'Milhões de usuários: réplicas, sharding, CAP, microsserviços, eventos, multi-região, deploy.' },
+  { id: 'sql', title: 'SQL', tagline: 'Trilha paralela: de SELECT a índices, transações e plano de execução. Faça junto com o nível Júnior e use nas entrevistas.' },
 ]
 
 export interface QuizItem { pergunta: string; opcoes: string[]; certa: number; porque: string }

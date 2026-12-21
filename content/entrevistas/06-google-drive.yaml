@@ -1,0 +1,104 @@
+title: Google Drive (arquivos na nuvem)
+nivel: pleno
+resumo: Guardar, baixar e sincronizar arquivos de até 15 GB sem passar o arquivo pelo seu servidor.
+videos: blob-e-cdn
+enunciado: |
+  Projete um serviço como o Google Drive. A pessoa envia arquivos grandes pelo navegador ou
+  por um programa no computador, baixa de qualquer lugar e quer que a pasta do computador
+  fique igual à da nuvem. Se a internet cair no meio de um envio de 10 GB, ele precisa continuar de onde parou.
+passos:
+  - id: requisitos
+    titulo: Requisitos
+    pergunta: O que o sistema faz e como deve se comportar? Qual o maior arquivo? Pode haver pastas? E compartilhamento?
+    dicas:
+      - Separe o que a pessoa faz (enviar, baixar, sincronizar) de números como tamanho máximo e disponibilidade.
+      - Deixe compartilhamento, versões e edição colaborativa claramente fora do escopo.
+    referencia: |
+      **Funcionais.** Enviar, baixar e sincronizar entre a pasta local e a nuvem, com pastas.
+
+      **Não funcionais.** 20 milhões de usuários, 15 GB gratuitos por pessoa, arquivos de até 15 GB
+      (média de 50 MB por envio), **envio retomável** e alta disponibilidade.
+  - id: estimativa
+    titulo: Estimativa
+    pergunta: Quanto armazenamento no total? Quanto tráfego por dia? Quantas escritas por segundo no banco?
+    dicas:
+      - O arquivo vai para um armazenamento de objetos; o banco guarda só os dados sobre ele.
+      - Considere que 3 milhões de pessoas enviam um arquivo por dia.
+    referencia: |
+      - Armazenamento: 20.000.000 × 15 GB = 300.000.000 GB = **300 PB**.
+      - Tráfego: 3.000.000 envios × 50 MB = 150.000.000 MB = **150 TB por dia**.
+      - Escritas no banco: 3.000.000 ÷ 86.400 ≈ **35 por segundo**.
+
+      35 escritas por segundo é uma carga leve para um PostgreSQL. Não precisa de banco distribuído.
+      Quem escala é o armazenamento de objetos (que já faz isso sozinho).
+  - id: api
+    titulo: API
+    pergunta: Como a pessoa envia um arquivo de 10 GB? E como baixa? Por que não mandar o arquivo no corpo da requisição?
+    dicas:
+      - Pense em limite de tamanho (413), timeout e no que acontece se a conexão cair aos 90%.
+      - O armazenamento de objetos sabe gerar URLs temporárias.
+    referencia: |
+      Mandar o arquivo pelo servidor esbarra em limites de payload (`413`), timeouts e sobrecarga, e
+      impede retomar. Em vez disso:
+
+      1. `POST /arquivos { "nome": "ferias.mp4", "tamanho": 10737418240, "pasta_id": 12 }` → `201`
+         com o `id`, o status `pending` e **uma URL pré-assinada por parte** (partes de 5 a 10 MB).
+      2. O cliente envia **cada parte direto ao armazenamento**, sem passar por você.
+      3. Se cair, `GET /arquivos/{id}/partes` mostra as partes já recebidas (`list parts`), e o cliente continua dali.
+      4. `POST /arquivos/{id}/concluir` → o armazenamento junta as partes; o status vira `uploaded` e depois `ready`.
+      5. Download: `GET /arquivos/{id}/download` → `200` com uma **URL pré-assinada com validade**. O endereço real nunca é exposto.
+      6. Sincronização: `GET /arquivos/mudancas?desde=2026-05-01T10:00:00Z` → os arquivos criados ou alterados depois dessa data.
+
+      Arquivos de até 5 MB usam uma única URL, sem dividir.
+  - id: dados
+    titulo: Dados
+    pergunta: Quais tabelas? O que fica no banco e o que fica no armazenamento? Como a pasta pai é representada?
+    dicas:
+      - O banco não guarda bytes de arquivo.
+      - Uma pasta pode ficar na raiz ou dentro de outra pasta.
+    referencia: |
+      **Armazenamento de objetos**: os bytes do arquivo.
+
+      **Banco relacional** (35 escritas/s não exigem outra coisa):
+
+      ```
+      usuarios(id PK, email UNIQUE)
+      arquivos(id PK, dono_id FK, pasta_id FK NULL, nome, mime_type, tamanho,
+               status, criado_em, atualizado_em, apagado_em NULL)
+      ```
+
+      `pasta_id` nulo significa a raiz. `status` vai de `pending` a `uploaded` e `ready`.
+      `apagado_em` marca a exclusão sem apagar de verdade (lixeira). Um índice em
+      `(dono_id, atualizado_em)` atende a consulta de sincronização.
+  - id: desenho
+    titulo: Desenho
+    pergunta: Desenhe o caminho de um envio, de um download e da sincronização com o computador.
+    dicas:
+      - Quem detecta que um arquivo mudou na pasta local?
+    referencia: |
+      **Envio**: app → API (cria o registro `pending` e pede as URLs ao armazenamento) → app envia as partes
+      ao armazenamento → app avisa que acabou → API atualiza o status.
+
+      **Download**: app → API (confere permissão) → URL pré-assinada → app baixa direto do armazenamento
+      (ou por uma CDN).
+
+      **Sincronização**: um agente no computador observa a pasta com as APIs do sistema operacional
+      (inotify no Linux, FSEvents no macOS, ReadDirectoryChangesW no Windows) e envia o que mudou.
+      No sentido contrário, o agente consulta `arquivos/mudancas?desde=...` periodicamente e baixa o que for novo.
+  - id: tradeoffs
+    titulo: Trade-offs e falhas
+    pergunta: E se o envio morrer na parte 40 de 100? E se duas pessoas alterarem o mesmo arquivo? Como reduzir o que se envia?
+    dicas:
+      - Pense no que fazer com partes enviadas que nunca foram concluídas.
+    referencia: |
+      **Envio interrompido.** As partes enviadas ficam guardadas; o cliente consulta `list parts` e continua.
+      Configure uma regra para **apagar envios incompletos** depois de alguns dias, para não pagar por lixo.
+
+      **Edição simultânea.** Sem edição colaborativa, a regra mais simples é "o último a salvar vence"
+      guardando a versão anterior, ou criar uma "cópia em conflito".
+
+      **Sincronização delta.** Enviar só os trechos alterados de um arquivo grande economiza banda, mas
+      exige dividir o arquivo em blocos e comparar assinaturas. É um tópico avançado; cite e deixe de fora.
+
+      **Escala.** O armazenamento de objetos escala sozinho. Escale o serviço de arquivos na horizontal,
+      com réplicas de leitura no banco se a consulta de mudanças crescer.

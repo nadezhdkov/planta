@@ -29,6 +29,20 @@
    "channel": "Prof. Nator",
    "lang": "pt",
    "why": "Ensina a escolher o método HTTP, interpretar o código de resposta e ler dados em JSON."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=BiswL0HJOec",
+   "title": "GraphQL vs REST | Quais os tradeoffs?",
+   "channel": "Augusto Galego",
+   "lang": "pt",
+   "why": "Compara REST e GraphQL pelos trade-offs: contrato, cache e complexidade."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=dsarexwqcjc",
+   "title": "REST vs GraphQL | Quando usar qual?",
+   "channel": "Augusto Galego",
+   "lang": "pt",
+   "why": "Mostra quando o GraphQL compensa e comenta respostas reais de profissionais."
   }
  ],
  "banco-de-dados": [
@@ -91,6 +105,20 @@
    "channel": "Ray Carneiro",
    "lang": "pt",
    "why": "Mostra como consultar o Redis antes de buscar um dado no banco."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=r-tiD2MYnWE",
+   "title": "Cache explicado: o que é e como funciona cache?",
+   "channel": "Augusto Galego",
+   "lang": "pt",
+   "why": "Explica cache com a analogia da livraria e mostra a hierarquia do processador à CDN."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=vRO0UfvsbDw",
+   "title": "Cache-aside: escalabilidade, performance e arquitetura de software pra mandar bem na entrevista",
+   "channel": "Renato Augusto",
+   "lang": "pt",
+   "why": "Mostra o cache-aside com Redis e TTL, e o que fazer quando o dado fica velho."
   }
  ],
  "filas-e-workers": [
@@ -123,6 +151,20 @@
    "channel": "Emilio Heinzmann",
    "lang": "pt",
    "why": "Ajuda a decidir quando basta o servidor enviar atualizações ao navegador por HTTP."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=uiT4oK19hu4",
+   "title": "Server-Sent Events: aprenda a construir sistemas que se comunicam em tempo real",
+   "channel": "Renato Augusto",
+   "lang": "pt",
+   "why": "Compara polling, long polling, SSE e WebSocket e implementa SSE com Redis."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=k0QTuaK6LX4",
+   "title": "Webhooks vs WebSockets (na prática)",
+   "channel": "Augusto Galego",
+   "lang": "pt",
+   "why": "Separa webhook (API invertida) de WebSocket, com exemplos curtos."
   }
  ],
  "como-entrevista": [
@@ -146,6 +188,13 @@
    "channel": "Leonardo Zamariola",
    "lang": "pt",
    "why": "Mostra como separar o que o sistema precisa fazer dos requisitos de desempenho e escala."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=VUULdfBhlaQ",
+   "title": "System Design não é desenhar caixinhas",
+   "channel": "Augusto Galego",
+   "lang": "pt",
+   "why": "Explica o que quem entrevista avalia: entender o problema, requisitos, estimativas e trade-offs."
   }
  ],
  "escala": [
@@ -162,6 +211,20 @@
    "channel": "Thyago Paresque",
    "lang": "pt",
    "why": "Usa o AWS Lambda para ilustrar como a capacidade acompanha a demanda."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=KSO-CNWhWsU",
+   "title": "Como Escalar um Sistema para 1 Milhão de Usuários (Aula Grátis)",
+   "channel": "Augusto Galego",
+   "lang": "pt",
+   "why": "Em 15 minutos, desenha a evolução de um servidor único até vários data centers."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=9g7twJrXqoY",
+   "title": "System Design: escalando uma arquitetura do zero a um milhão de usuários",
+   "channel": "Renato Augusto",
+   "lang": "pt",
+   "why": "Escala passo a passo: balanceador, réplicas, cache, auto scaling e mensageria."
   }
  ],
  "load-balancer": [
@@ -171,6 +234,13 @@
    "channel": "Rafael Coelho",
    "lang": "pt",
    "why": "Mostra visualmente como distribuir requisições entre vários servidores."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=hhy6EDDjy-o",
+   "title": "Load Balancing na prática: tudo que você precisa pra escalar sistemas na vida real",
+   "channel": "Renato Augusto",
+   "lang": "pt",
+   "why": "Camadas 4 e 7 e os algoritmos de balanceamento, com demonstração em Nginx."
   }
  ],
  "api-gateway": [
@@ -187,6 +257,13 @@
    "channel": "Bernardo Lobato | bernas_dev",
    "lang": "pt",
    "why": "Parte de uma API sobrecarregada para explicar por que limitar requisições."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=gd_cUmwzgEM",
+   "title": "Aprenda NGINX do zero | Curso de NGINX em 1 hora",
+   "channel": "Fernanda Kipper",
+   "lang": "pt",
+   "why": "Curso prático de Nginx: proxy reverso, API gateway por location e upstream."
   }
  ],
  "sql-vs-nosql": [
@@ -203,6 +280,13 @@
    "channel": "Tiago Rosa da costa",
    "lang": "pt",
    "why": "Mostra como a organização dos dados muda ao passar de tabelas para documentos no MongoDB."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=bhw4-Kq_RPs",
+   "title": "Como escolher o banco de dados correto pra sua aplicação | System Design & Arquitetura de Software",
+   "channel": "Renato Augusto",
+   "lang": "pt",
+   "why": "Escolhe o banco por CAP e PACELC, com Cassandra, MongoDB e Postgres."
   }
  ],
  "blob-e-cdn": [
@@ -219,6 +303,20 @@
    "channel": "Rota DevOps",
    "lang": "pt",
    "why": "Explica como uma CDN aproxima o conteúdo dos usuários com exemplos de serviços conhecidos."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=qMPfjCH3qQU",
+   "title": "Arquitetando o Google Drive na prática | System Design",
+   "channel": "Renato Augusto",
+   "lang": "pt",
+   "why": "Projeta um Google Drive: multipart upload, URL pré-assinada e sincronização."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=JBivKeZVex0",
+   "title": "Arquitetando o YouTube na prática | System Design",
+   "channel": "Renato Augusto",
+   "lang": "pt",
+   "why": "Projeta uma plataforma de vídeo: upload em partes, transcodificação, DASH e CDN."
   }
  ],
  "estimativas": [
@@ -299,6 +397,13 @@
    "channel": "Assuntos sobre tecnologia para concursos públicos",
    "lang": "pt",
    "why": "Explica por que dividir uma base grande em partes menores pode melhorar o desempenho."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=xJllDyCIyws",
+   "title": "Aprenda a escalar bancos de dados usando sharding | System Design & Arquitetura de Software",
+   "channel": "Renato Augusto",
+   "lang": "pt",
+   "why": "Chave de fragmentação, hash, hotspot, celebridade e o que o sharding não resolve."
   }
  ],
  "cap": [
@@ -315,6 +420,13 @@
    "channel": "Bernardo Lobato | bernas_dev",
    "lang": "pt",
    "why": "Explica por que dois serviços podem mostrar valores diferentes até as atualizações se propagarem."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=bhw4-Kq_RPs",
+   "title": "Como escolher o banco de dados correto pra sua aplicação | System Design & Arquitetura de Software",
+   "channel": "Renato Augusto",
+   "lang": "pt",
+   "why": "Escolhe o banco por CAP e PACELC, com Cassandra, MongoDB e Postgres."
   }
  ],
  "microsservicos": [
@@ -331,6 +443,13 @@
    "channel": "Zup Innovation: Sua aliada tech do agora ao futuro",
    "lang": "pt",
    "why": "Reúne experiências de equipes para ilustrar as vantagens e os custos de cada arquitetura."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=JXeJUfBCg4U",
+   "title": "Microsserviços: a maior armadilha da arquitetura moderna | E o que Domain Driven Design tem a ver?",
+   "channel": "Renato Augusto",
+   "lang": "pt",
+   "why": "Por que começar com monolito modular e DDD antes de separar serviços."
   }
  ],
  "eventos": [
@@ -347,6 +466,13 @@
    "channel": "Engenharia de Dados | Data Engineer Help",
    "lang": "pt",
    "why": "Apresenta em menos de dois minutos o papel do Kafka na troca de mensagens."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=8xFBQc1A4B8",
+   "title": "Arquitetura Orientada a Eventos: o guia completo para escalar microsserviços do jeito certo",
+   "channel": "Renato Augusto",
+   "lang": "pt",
+   "why": "Do HTTP síncrono entre serviços à arquitetura orientada a eventos, em um marketplace."
   }
  ],
  "saga-cqrs": [
@@ -363,6 +489,20 @@
    "channel": "Lucas Gertel",
    "lang": "pt",
    "why": "Explica por que separar os comandos que alteram dados das consultas que os leem."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=8Z8JAtEEan0",
+   "title": "CQRS: o padrão arquitetural que todo programador precisa conhecer",
+   "channel": "Renato Augusto",
+   "lang": "pt",
+   "why": "Separa leitura e escrita com CQRS e explica por que réplicas de leitura não são CQRS."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=jzMghF8n26E",
+   "title": "Event Sourcing: aprenda a construir sistemas que vão além do CRUD",
+   "channel": "Renato Augusto",
+   "lang": "pt",
+   "why": "Event Sourcing: eventos imutáveis, projeções e snapshots, com conta bancária."
   }
  ],
  "multi-regiao": [
@@ -450,6 +590,116 @@
    "channel": "Leonardo Zamariola",
    "lang": "pt",
    "why": "Mostra como estimar o volume de acessos e justificar decisões para atender bilhões de links."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=m_anIoKW7Jg",
+   "title": "Arquitetando um encurtador de URL: o maior desafio dos programadores em entrevistas de system design",
+   "channel": "Renato Augusto",
+   "lang": "pt",
+   "why": "Encurtador de URL completo: estimativas, base 62, ID único e 301 contra 302."
+  }
+ ],
+ "senhas": [
+  {
+   "url": "https://www.youtube.com/watch?v=VW2mywTTz80",
+   "title": "O que ninguém te ensinou sobre armazenar senhas no banco de dados!",
+   "channel": "Renato Augusto",
+   "lang": "pt",
+   "why": "Do texto puro ao Argon2id: hash, salt, bcrypt e pepper, e por que cada passo existe."
+  }
+ ],
+ "api-rest": [
+  {
+   "url": "https://www.youtube.com/watch?v=vbIt79Fn-bg",
+   "title": "APIs: Conceitos e Boas Práticas de Design",
+   "channel": "Giuliana Bezerra",
+   "lang": "pt",
+   "why": "Visão geral de design de APIs: REST, contrato com OpenAPI e padrões."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=2ggUfN0szVA",
+   "title": "#1 Boas práticas na construção de uma API REST - Recursos",
+   "channel": "Vinicius Sanchez",
+   "lang": "pt",
+   "why": "O que é um recurso em REST e como nomear as URLs."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=y6f37c3huIE",
+   "title": "RESTFUL - BOAS PRÁTICAS - ENDPOINTS",
+   "channel": "desenvolvedor.io",
+   "lang": "pt",
+   "why": "Mostra como mapear endpoints RESTful com exemplos."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=rOs0EOrKdRI",
+   "title": "Richardson Maturity Model, avalie a maturidade da sua API REST",
+   "channel": "Mauro de Boni | Engenharia de Software",
+   "lang": "pt",
+   "why": "Explica os quatro níveis de maturidade, do RPC sobre HTTP ao HATEOAS."
+  }
+ ],
+ "grpc": [
+  {
+   "url": "https://www.youtube.com/watch?v=QyyMjF764mo",
+   "title": "Introdução ao gRPC",
+   "channel": "Full Cycle",
+   "lang": "pt",
+   "why": "Apresenta o gRPC como forma rápida de comunicação entre microsserviços."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=CxTFc9JxKdU",
+   "title": "O gRPC veio para te salvar do REST",
+   "channel": "Full Cycle",
+   "lang": "pt",
+   "why": "Compara gRPC e REST, com vantagens e desvantagens de cada um."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=DyOnW95KO5Y",
+   "title": "O que é gRPC? Seus componentes RPC e HTTP2 | Parte 1",
+   "channel": "Expertos Tech",
+   "lang": "pt",
+   "why": "Explica as duas bases do gRPC: o modelo RPC e o HTTP/2."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=rqXBSbN84lo",
+   "title": "O que é gRPC? Como usar os Protocol Buffers | Parte 2",
+   "channel": "Expertos Tech",
+   "lang": "pt",
+   "why": "Mostra como escrever o contrato em Protocol Buffers."
+  }
+ ],
+ "outbox": [
+  {
+   "url": "https://www.youtube.com/watch?v=voeWcHeYzLI",
+   "title": "Dual Write: o problema que mais reprova programadores nas entrevistas",
+   "channel": "Renato Augusto",
+   "lang": "pt",
+   "why": "Mostra o dual write e como o Transactional Outbox resolve."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=8Z8JAtEEan0",
+   "title": "CQRS: o padrão arquitetural que todo programador precisa conhecer",
+   "channel": "Renato Augusto",
+   "lang": "pt",
+   "why": "Separa leitura e escrita com CQRS e explica por que réplicas de leitura não são CQRS."
+  }
+ ],
+ "arquitetura-limpa": [
+  {
+   "url": "https://www.youtube.com/watch?v=HTrLgUKQLvs",
+   "title": "Me dê 30 minutos para aprender Arquitetura Limpa e Hexagonal",
+   "channel": "Fernanda Kipper",
+   "lang": "pt",
+   "why": "Arquitetura Limpa e Hexagonal com um exemplo prático em Java."
+  }
+ ],
+ "bilheteria": [
+  {
+   "url": "https://www.youtube.com/watch?v=3XSijmIZxXU",
+   "title": "Arquitetando o Ticketmaster na prática | System Design",
+   "channel": "Renato Augusto",
+   "lang": "pt",
+   "why": "Projeta uma bilheteria: busca, reserva com TTL no Redis e fila de espera virtual."
   }
  ]
 }

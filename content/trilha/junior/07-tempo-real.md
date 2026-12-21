@@ -61,6 +61,31 @@ Jogador 2 <-------- "o adversário jogou e2e4" ------+   (como chega? escolha ab
 - **WebSocket**: tempo real de verdade, mas cada conexão aberta ocupa memória no servidor, e se você tem vários servidores precisa descobrir **em qual deles** o jogador 2 está conectado (normalmente com um pub/sub, como Redis).
 - **Fonte da verdade**: a jogada é gravada no banco **antes** de avisar o outro. Se o aviso se perder, o jogador 2 recarrega e vê o estado certo.
 
+## Aprofunde: polling, long polling, SSE, WebSocket e webhook
+
+Cinco formas de receber novidade, da mais simples à mais complexa:
+
+| Técnica | Quem puxa? | Como funciona | Quando usar |
+|---|---|---|---|
+| **Polling** | O cliente | Pergunta a cada N segundos | Poucos usuários, ou dado que muda devagar (um painel num telão) |
+| **Long polling** | O cliente | O servidor segura a pergunta até ter novidade; o cliente repete | Quando nada melhor está disponível; é difícil de escalar |
+| **SSE** (Server-Sent Events) | O servidor | Uma resposta HTTP que fica aberta; o servidor envia eventos de texto | O cliente só **recebe** (notificações, dashboards, localização) |
+| **WebSocket** | Os dois | Conexão persistente nos dois sentidos, começa com um *upgrade* de HTTP (`101 Switching Protocols`) | Chat, jogo, edição colaborativa |
+| **Webhook** | Outro **servidor** | Um serviço faz um `POST` na sua URL quando algo acontece ("API invertida") | Avisos entre sistemas, como o pagamento aprovado |
+
+**SSE em 4 linhas.** O servidor responde com `Content-Type: text/event-stream` e escreve mensagens no formato `data: ...` seguidas de uma linha em branco. No navegador, `new EventSource(url)` abre a conexão **e reconecta sozinho** se ela cair. Muita gente usa WebSocket por hábito quando o SSE resolve com menos complexidade.
+
+**Erros comuns de SSE:**
+
+- **Fechar a resposta depois de cada envio.** O navegador reconecta em loop e você acabou de recriar o polling.
+- **Abrir uma conexão com o Redis (ou a fila) por usuário.** Use uma conexão compartilhada e distribua as mensagens para os clientes conectados.
+- **Colocar o token de login na URL.** Ele aparece em logs e históricos.
+- **Esquecer de encerrar quando a pessoa fecha a aba.** Cada conexão aberta gasta memória do servidor.
+
+**WebSocket custa na hora de escalar.** O servidor precisa manter uma conexão por cliente: com 10.000 pessoas conectadas, o gerenciamento dessas conexões é o ponto de dor. Também não é cacheável.
+
+**Webhook não é WebSocket**, apesar do nome. Quando o seu sistema recebe um webhook (por exemplo, "pagamento aprovado"), **valide a assinatura** enviada no cabeçalho: ela é calculada com uma chave que só você e o serviço conhecem e impede que alguém finja ser o provedor. Responda rápido com sucesso e faça o trabalho pesado depois, em uma fila.
+
 ## Na entrevista
 
 Diga a solução mais simples que resolve, **com o atraso dela**, e mostre que conhece a próxima: "Começo com polling a cada 2 s porque são só 2 jogadores; se precisar de tempo real, troco por WebSocket e uso Redis pub/sub para achar o servidor do adversário."

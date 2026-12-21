@@ -16,6 +16,14 @@ quiz:
     opcoes: ["Quais consultas ocupam o banco", "A cor do botão de compra", "Quantas cópias da API cabem no orçamento", "O tamanho do ícone do app"]
     certa: 0
     porque: "Mais cópias da API podem mandar ainda mais trabalho para o banco que já está cheio."
+  - pergunta: "Um e-commerce funciona bem o ano todo, mas na Black Friday o tráfego sobe 50 vezes por alguns dias. Qual resposta mostra que você entendeu o problema?"
+    opcoes: ["Comprar servidores para aguentar 50 vezes o tráfego o ano inteiro", "Elasticidade: auto scaling que adiciona cópias quando a demanda sobe e remove quando volta ao normal, com cópias extras ligadas antes do início", "Trocar o banco por NoSQL", "Só aumentar a memória da máquina atual"]
+    certa: 1
+    porque: "O pico é temporário. Pagar o ano todo por 50 vezes mais máquinas é desperdício; a infraestrutura precisa acompanhar a demanda nos dois sentidos."
+  - pergunta: "Qual a diferença entre escalabilidade e elasticidade?"
+    opcoes: ["São a mesma coisa", "Escalabilidade é conseguir crescer; elasticidade é crescer e encolher sozinho, acompanhando a demanda", "Elasticidade só existe em bancos de dados", "Escalabilidade é só vertical e elasticidade só horizontal"]
+    certa: 1
+    porque: "Um sistema pode ser escalável e mesmo assim ficar superdimensionado o ano todo. Elasticidade é ajustar o tamanho automaticamente, para cima e para baixo."
 ---
 
 ## Em uma frase
@@ -54,6 +62,19 @@ Para qualquer cópia conseguir atender você, guarde o carrinho em um lugar comp
 
 E quem liga as cópias? Com **auto scaling**, uma regra acompanha um sinal, como pedidos por segundo por cópia. Quando o valor sobe, o sistema liga mais cópias. Quando cai e fica baixo por um tempo, desliga algumas para economizar.
 
+### Elasticidade: crescer e também encolher
+
+**Escalabilidade** é a capacidade de crescer. **Elasticidade** é crescer **e encolher** automaticamente, acompanhando a demanda de cada momento. Você não paga, em março, as máquinas que só fizeram falta na Black Friday.
+
+Quem faz isso é o **auto scaling** (na AWS, *Auto Scaling Group*; na Azure, *VM Scale Sets*; no Kubernetes, *Horizontal Pod Autoscaler*). Você define:
+
+- o **sinal**: uso de CPU, pedidos por segundo por cópia, tamanho da fila;
+- a **meta**: por exemplo, manter a CPU em torno de 60%;
+- o **mínimo** e o **máximo** de cópias;
+- o **tempo de espera** antes de remover (para não desligar e religar em seguida).
+
+Escala vertical normalmente não é elástica: trocar o tamanho da máquina exige reiniciá-la. Elasticidade, na prática, é **horizontal**: cópias sem estado atrás de um balanceador.
+
 ## Trade-offs: qual caminho escolher?
 
 | Escolha | Quando ajuda | O que pesa |
@@ -83,7 +104,14 @@ Não existe uma mudança única que leve a 1 milhão de usuários. Cada passo re
 
 ## Na entrevista
 
-Comece perguntando quanto tráfego chega no pico e quanto uma cópia aguenta. Faça a conta em voz alta. No exemplo da pizzaria, eu deixaria quatro cópias prontas se fosse preciso aguentar a perda de uma. Depois verificaria se o banco suporta as consultas das três que sobraram.
+**A pegadinha da Black Friday.** Uma pergunta que está reprovando muita gente: *"O e-commerce funciona perfeitamente o ano todo, mas na Black Friday o tráfego aumenta 50 vezes e a infraestrutura não aguenta. Como resolver?"* Quem responde só "escala vertical e horizontal" perde a vaga. Leia a pergunta de novo: o pico é **temporário**. Uma resposta completa:
+
+1. **Vertical** tem teto e não muda rápido; **horizontal**, com cópias sem estado atrás de um load balancer, aguenta muito mais.
+2. Como o pico é temporário, a palavra-chave é **elasticidade**: auto scaling liga cópias quando a demanda sobe e desliga quando ela volta ao normal. Ninguém paga 50 vezes mais máquinas o ano todo.
+3. A data é conhecida: **aqueça antes** (escala programada para o dia, mínimo de cópias alto), porque máquina nova leva minutos para ficar pronta.
+4. A API escalar não basta: confira **o banco** (réplicas de leitura, cache), coloque **CDN** nos arquivos estáticos e mande o trabalho que pode esperar (e-mail de confirmação, nota fiscal) para uma **fila**.
+
+No dia a dia, comece perguntando quanto tráfego chega no pico e quanto uma cópia aguenta. Faça a conta em voz alta. No exemplo da pizzaria, eu deixaria quatro cópias prontas se fosse preciso aguentar a perda de uma. Depois verificaria se o banco suporta as consultas das três que sobraram.
 
 ## Pratique
 
@@ -92,3 +120,4 @@ Abra **Auto-scaling** no simulador.
 1. Aperte **Rodar** e observe os erros da **API** durante uma rajada. Suba a **Capacidade** de 300 para 1.800 e compare a próxima rajada.
 2. Volte para 300 e ligue **Auto scaling**. Espere pelo menos 30 segundos. Quantas cópias aparecem na API?
 3. Coloque **Auto scaling: máximo de cópias** em 2 e aperte **Recomeçar**. Compare a capacidade máxima de duas cópias com os 1.600 pedidos por segundo do pico.
+4. **Elasticidade:** volte o máximo para 8, deixe o auto scaling ligado e acompanhe o painel **Custo por mês** enquanto as cópias sobem. Depois baixe as **Requisições por segundo** dos usuários e espere um minuto calmo: as cópias são removidas e o custo cai junto. É isso que a resposta da Black Friday pede.

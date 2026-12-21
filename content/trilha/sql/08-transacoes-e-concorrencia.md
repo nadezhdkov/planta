@@ -14,6 +14,14 @@ quiz:
     opcoes: ["Rollback", "Deadlock", "Commit", "Cache miss"]
     certa: 1
     porque: "O banco detecta o ciclo, derruba uma das transações com erro e a outra segue. Seu código deve estar pronto para tentar de novo."
+  - pergunta: "A compra foi confirmada (COMMIT) e um segundo depois o servidor do banco ficou sem energia. Qual letra do ACID garante que a compra não se perdeu?"
+    opcoes: ["Atomicidade", "Consistência", "Isolamento", "Durabilidade"]
+    certa: 3
+    porque: "Durabilidade: antes de responder ao COMMIT, o banco grava a mudança num log em disco (o WAL, no PostgreSQL). Ao religar, ele refaz o que estava no log."
+  - pergunta: "Você roda um UPDATE solto no psql, sem BEGIN, e ele dá certo. O que aconteceu?"
+    opcoes: ["Nada foi gravado até você digitar COMMIT", "O autocommit transformou o comando numa transação própria e confirmou na hora", "O banco ignorou o comando", "O comando ficou numa fila"]
+    certa: 1
+    porque: "Com autocommit ligado (o padrão do PostgreSQL e da maioria dos drivers), cada comando fora de um BEGIN é uma transação de um comando só."
 ---
 
 ## Em uma frase
@@ -48,6 +56,23 @@ COMMIT;        -- ou ROLLBACK; para desfazer tudo
 
 Se a conexão cair antes do `COMMIT`, o banco desfaz sozinho. No código de aplicação, o padrão é: abre transação, faz tudo, `COMMIT` se deu certo, `ROLLBACK` na exceção.
 
+### Autocommit
+
+Por padrão, o PostgreSQL e a maioria dos drivers trabalham com **autocommit**: cada comando que você manda **fora** de um `BEGIN` vira uma transação de um comando só, confirmada na hora. Por isso um `UPDATE` solto no `psql` já fica gravado.
+
+O perigo aparece quando a operação tem **vários** comandos. Com autocommit, dois `UPDATE`s da transferência viram duas transações independentes: se a aplicação cair entre eles, o primeiro fica gravado e o segundo não. Quando os comandos precisam andar juntos, abra a transação explicitamente (`BEGIN`, ou `@Transactional` no Spring, ou `conn.setAutoCommit(false)` no JDBC).
+
+### Como isso cai na entrevista: 4 perguntas, 4 letras
+
+A pergunta de transação muda de forma, mas quase sempre testa **uma** das quatro letras. Reconheça qual é e a resposta sai:
+
+| Se perguntarem… | É a letra… | Responda com |
+|---|---|---|
+| "A compra mexe em várias tabelas. Como evitar dado pela metade se falhar no meio?" | **A**tomicidade | transação: `BEGIN` … `COMMIT`, `ROLLBACK` no erro |
+| "Como garantir que nunca fique um produto com estoque negativo?" | **C**onsistência | regra no banco: `CHECK (qtd >= 0)`, `UNIQUE`, chave estrangeira |
+| "Como impedir que duas pessoas comprem o último ingresso ao mesmo tempo?" | **I**solamento | `UPDATE` condicional, `FOR UPDATE` ou nível de isolamento mais forte |
+| "Como o banco garante que uma compra confirmada não some numa queda de energia?" | **D**urabilidade | o `COMMIT` só responde depois de gravar no log em disco (WAL) |
+
 ### Condições de corrida: o que dá errado sem cuidado
 
 **Venda dupla (check-then-act):**
@@ -67,9 +92,16 @@ B: UPDATE estoque SET qtd = 0 ...               -> vendeu de novo!
 
 ### Níveis de isolamento (visão prática)
 
+Cada nível impede um tipo de **anomalia** (o nome em inglês é o que aparece nas entrevistas):
+
+- **Leitura suja** (*dirty read*): ler o que outra transação escreveu e ainda não confirmou.
+- **Leitura não repetível** (*non-repeatable read*): ler a mesma linha duas vezes e receber valores diferentes.
+- **Leitura fantasma** (*phantom read*): repetir uma consulta e aparecerem linhas novas.
+
 | Nível | O que impede | Observação |
 |---|---|---|
-| **Read Committed** (padrão do PostgreSQL) | ler dado que ainda não foi confirmado | duas leituras seguidas podem dar valores diferentes |
+| **Read Uncommitted** | quase nada | permite leitura suja; o PostgreSQL trata como Read Committed |
+| **Read Committed** (padrão do PostgreSQL) | leitura suja | duas leituras seguidas podem dar valores diferentes |
 | **Repeatable Read** | a mesma leitura mudar dentro da transação | no PostgreSQL, uma transação pode falhar ao escrever sobre dado alterado e precisa tentar de novo |
 | **Serializable** | todas as anomalias: o resultado é como se rodassem uma de cada vez | o mais seguro e o mais custoso; exige repetir transações que falham |
 

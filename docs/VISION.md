@@ -8,9 +8,13 @@ Princípios:
 3. Nuvem sem medo e sem cobrança: tudo roda local e grátis.
 4. Português primeiro; vídeos em pt-BR conferidos.
 
-## Estado (2026-12-14)
+## Estado (2026-12-21)
 
-- Trilha: Júnior 8, Pleno 8, Sênior 8 lições.
+- Trilha: Júnior 9, Pleno 11, Sênior 11 lições, mais a trilha de SQL (9).
+- Cobertura conferida com o vídeo "O que as empresas estão cobrando nas entrevistas" (Renato Augusto, dez/2026):
+  checklist por nível na lição "Como fazer a entrevista"; lições de concorrência/paralelismo e migração de monólito
+  (Strangler Fig + DDD); elasticidade e a pegadinha da Black Friday em Escala; handshake TCP e o fluxo da URL em DNS e
+  rede; autocommit e "4 perguntas, 4 letras" do ACID em Transações e concorrência.
 - Simulador: 16 peças (inclui função serverless com cold start e limite de cópias, CDN, armazenamento de objetos, NoSQL
   provisionado/sob demanda), 12 cenários, custo mensal aproximado, nomes AWS/Azure.
 - Entrevistas: 5. Laboratórios: 7 (preparar, S3, SQS+DLQ, DynamoDB, Lambda, Azure Blob/Queue, LocalStack opcional).

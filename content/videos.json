@@ -89,6 +89,13 @@
    "channel": "dmeloTV",
    "lang": "pt",
    "why": "Usa o ping de uma conexão de fibra para dar uma noção concreta de latência."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=uPnQL2AcPeM",
+   "title": "Three-Way Handshake - TCP | O que é? Como funciona?",
+   "channel": "Canal TI",
+   "lang": "pt",
+   "why": "Os três passos (SYN, SYN-ACK, ACK) que abrem toda conexão TCP, explicados devagar."
   }
  ],
  "cache": [
@@ -195,6 +202,13 @@
    "channel": "Augusto Galego",
    "lang": "pt",
    "why": "Explica o que quem entrevista avalia: entender o problema, requisitos, estimativas e trade-offs."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=b_yP7fhGwK8",
+   "title": "O QUE AS EMPRESAS ESTÃO COBRANDO NAS ENTREVISTAS PRA PROGRAMADOR!",
+   "channel": "Renato Augusto",
+   "lang": "pt",
+   "why": "Levantamento do que caiu em entrevistas em 2026, por nível, com as perguntas e como responder. Base do checklist desta lição."
   }
  ],
  "escala": [
@@ -225,6 +239,13 @@
    "channel": "Renato Augusto",
    "lang": "pt",
    "why": "Escala passo a passo: balanceador, réplicas, cache, auto scaling e mensageria."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=465q8y6bwb4",
+   "title": "Série AWS - Elasticidade Com Auto Scaling - Teoria e Prática",
+   "channel": "Marcelo Ortiz",
+   "lang": "pt",
+   "why": "Elasticidade na prática: um grupo de auto scaling na AWS subindo e removendo máquinas conforme a carga."
   }
  ],
  "load-balancer": [
@@ -503,6 +524,13 @@
    "channel": "Renato Augusto",
    "lang": "pt",
    "why": "Event Sourcing: eventos imutáveis, projeções e snapshots, com conta bancária."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=wfcEM5GNOaE",
+   "title": "ORQUESTRAÇÃO E COREOGRAFIA DE MICROSSERVIÇOS DO JEITO CERTO! (GUIA COMPLETO)",
+   "channel": "Renato Augusto",
+   "lang": "pt",
+   "why": "Orquestração x coreografia em detalhe, com quando escolher cada uma numa saga."
   }
  ],
  "multi-regiao": [
@@ -700,6 +728,66 @@
    "channel": "Renato Augusto",
    "lang": "pt",
    "why": "Projeta uma bilheteria: busca, reserva com TTL no Redis e fila de espera virtual."
+  }
+ ],
+ "concorrencia": [
+  {
+   "url": "https://www.youtube.com/watch?v=74RLgpAV6LQ",
+   "title": "Concorrência é DIFERENTE de Paralelismo!",
+   "channel": "Augusto Galego",
+   "lang": "pt",
+   "why": "Explicação curta e direta da diferença, com exemplos do dia a dia."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=6pUxqtE5Weg",
+   "title": "Concorrência x Paralelismo no Java: qual usar e quando",
+   "channel": "Academia do Código",
+   "lang": "pt",
+   "why": "Os dois conceitos em código Java, com threads e execução paralela."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=rqt4Gu4WTuk",
+   "title": "Aula 2 - Processos e Threads",
+   "channel": "Matheus Serpa",
+   "lang": "pt",
+   "why": "Aula de sistemas operacionais: o que são processos e threads e como o escalonador reveza."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=cx1ULv4wYxM",
+   "title": "Concorrência e Paralelismo (Parte 1) | Entendendo Back-End para Iniciantes (Parte 3)",
+   "channel": "Fabio Akita",
+   "lang": "pt",
+   "why": "Mergulho longo, do processador ao back-end: para quando quiser ir fundo."
+  }
+ ],
+ "migracao-monolito": [
+  {
+   "url": "https://www.youtube.com/watch?v=pJJOXQ8hlZg",
+   "title": "Como refatorar ou decompor monolito com \"Strangler fig\" ?",
+   "channel": "Douglas Mugnos",
+   "lang": "pt",
+   "why": "O padrão Strangler Fig passo a passo, com a fachada desviando rotas para o serviço novo."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=mcJZeolpXLc",
+   "title": "Strangler Fig Pattern (Padrão da Figueira Estranguladora)",
+   "channel": "André Secco",
+   "lang": "pt",
+   "why": "Outra explicação do padrão, com cuidados na migração dos dados."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=JXeJUfBCg4U",
+   "title": "Microsserviços: A Maior Armadilha da Arquitetura Moderna | E o Que Domain Driven Design Tem a Ver?",
+   "channel": "Renato Augusto",
+   "lang": "pt",
+   "why": "Por que cortar errado gera um monólito distribuído, e como o DDD ajuda a achar as fronteiras."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=P2WFo85ER3Y",
+   "title": "Estratégias para evolução gradual de LEGADOS MONOLÍTICOS em [MICROS]SERVIÇOS",
+   "channel": "Código Falado",
+   "lang": "pt",
+   "why": "Conversa longa sobre migrar legado aos poucos, na vida real."
   }
  ]
 }

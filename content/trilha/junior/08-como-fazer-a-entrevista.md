@@ -106,6 +106,27 @@ Entrevistas de big tech seguem um padrão que outras empresas copiam: conversa c
 
 O que importa mais do que as caixinhas é **mostrar que entendeu o problema e pensar em voz alta**. Também vale separar **consistência** de **corretude**: uma transferência bancária precisa estar sempre certa; a contagem de curtidas de um vídeo pode demorar um pouco para convergir. Um projeto pessoal que roda numa máquina não é a resposta que se espera: a entrevista pede pensamento de escala. E código quase não importa: o foco é arquitetura, infraestrutura e fluxo de dados.
 
+## Aprofunde: o que está caindo em cada nível
+
+Um levantamento de processos seletivos de 2026 (vídeo do Renato Augusto, na lista desta lição) mostra um padrão. Use como checklist antes de uma entrevista:
+
+**Júnior**
+
+- [ ] "O que acontece quando digito google.com?": DNS, TCP (three-way handshake), TLS, HTTP, status codes. Lição **DNS e rede**.
+- [ ] Concorrência x paralelismo, processos e threads, troca de contexto, síncrono x assíncrono, bloqueante x não bloqueante, I/O bound x CPU bound. Lição **Concorrência e paralelismo**.
+- [ ] Transações e ACID: commit, rollback, autocommit, níveis de isolamento. Cada pergunta testa uma letra. Lição **Transações e concorrência** (trilha de SQL).
+
+**Pleno** (tudo do júnior, com mais profundidade)
+
+- [ ] Escala vertical x horizontal, **elasticidade** e auto scaling. Cuidado com a pegadinha do pico temporário (Black Friday). Lição **Escala vertical e horizontal**.
+- [ ] Load balancer de camada 4 x camada 7 e algoritmos de balanceamento. Lição **Load balancer**.
+
+**Sênior**
+
+- [ ] System design de um sistema grande (YouTube, Google Drive, bilheteria): requisitos funcionais e não funcionais e **justificar cada decisão**. Página **Entrevistas**.
+- [ ] Transações distribuídas: orquestração x coreografia e o padrão **Saga**. Lição **Saga e CQRS**.
+- [ ] Migrar um monólito para microsserviços: **Strangler Fig** e contextos do **DDD**. Lição **Migrando um monólito para microsserviços**.
+
 ## Na entrevista
 
 Isto **é** a entrevista. Treine o roteiro até ele sair automático. Um júnior que segue os 6 passos com calma já se destaca.

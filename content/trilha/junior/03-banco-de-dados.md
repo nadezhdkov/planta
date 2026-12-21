@@ -57,7 +57,7 @@ WHERE usuarios.id = 1;
 ### Três ideias que você precisa ter
 
 1. **Índice**: estrutura extra que deixa a busca por uma coluna rápida. Custa espaço e deixa a escrita um pouco mais lenta, então você cria nas colunas que **busca muito**.
-2. **Transação**: várias operações que acontecem **todas ou nenhuma**. É o "A" de **ACID** (atomicidade).
+2. **Transação**: várias operações que acontecem **todas ou nenhuma**. É o "A" de **ACID** (atomicidade). As quatro letras, o autocommit e os níveis de isolamento caem muito em entrevista de júnior: estude a lição **Transações e concorrência**, na trilha de SQL.
 3. **Esquema**: a forma das tabelas. Num desenho de sistema você mostra as tabelas principais e as colunas mais importantes.
 
 ### Números para ter na cabeça
